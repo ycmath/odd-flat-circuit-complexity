@@ -1,0 +1,277 @@
+\section{Exact Unrestricted Straight-Line Circuit Complexity}\label{sec:unrestricted}
+
+\begin{theorem}[Exact unrestricted binary-gate DAG complexity]\label{thm:I}
+Let $k \ge b \ge 1$ and $n \ge 1$, and let $g \in \Cell(k, n)$ have $b$ occupied orbit blocks $C_0, \dots, C_{b-1}$ of sizes $c_0, \dots, c_{b-1} \ge 1$ summing to $m$, together with $h = n - m \ge 0$ neutral coordinates. The minimum binary-gate size of an exact guard DAG for $g$ over $M_k$ with unrestricted free unary $P$ is
+\begin{equation}\label{eq:thm-I}
+\SDAG(k, g) \;=\; \begin{cases}
+n, & b = 1,\; h = 0, \\
+n + 1, & b = 1,\; h \ge 1,\; c_0 = 1, \\
+n + 2, & b = 1,\; h \ge 1,\; c_0 \ge 2, \\
+n + 7, & b = 2, \\
+2b^2 + n - b, & b \ge 3,\; h = 0, \\
+2b^2 + n - b + 1, & b \ge 3,\; h \ge 1.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\subsection{Target-Pruning and Top-Gate Accounting}\label{subsec:prune-account}
+
+For any DAG $D \in \Dag(n)$ and cell $g \in \Cell(k, n)$ with canonical RGS representative $x^* \in R_k^n$, write $v^*(r) := \mathrm{val}(r, x^*) \in M_k$ for the \emph{target value} of a wire reference $r$, and $v^*(g_j) := g_j(x^*)$ for the target value of gate $j$.
+
+\begin{lemma}[Target-pruning for DAGs]\label{lem:I1}
+Let $k \ge b \ge 1$, $n \ge 1$, $g \in \Cell(k, n)$, and $D \in \Dag(n)$ be an exact guard DAG for $g$ of size $S$. There exists a DAG $D' \in \Dag(n)$ of size $S' \le S$ such that if $D$ is $\leafP$ then $D'$ is $\leafP$, satisfying the following five properties.
+\begin{enumerate}
+\item $D'(x) \le D(x)$ for every $x \in M_k^n$, and $D'(x^*) = \top$ (in particular, $D'(x) = \bot$ on every required bottom word $x \in R_k^n$).
+\item Every gate in $D'$ is reachable from the output wire $\mathrm{out}$.
+\item No gate in $D'$ has target value $\bot$.
+\item Every surviving join gate $g_j = u \vee w$ in $D'$ has two distinct carrier-atom target inputs $v^*(u) \ne v^*(w) \in R_k$ (and therefore $v^*(g_j) = \top$).
+\item Every surviving meet gate $g_j = u \wedge w$ in $D'$ falls into one of three target types, namely
+\begin{itemize}
+\item $\Mtt$, where $v^*(u) = v^*(w) = \top$ (giving $v^*(g_j) = \top$),
+\item $\Mta$, where one input targets $\top$ and the other targets an atom $c \in R_k$ (giving $v^*(g_j) = c$),
+\item $\Maa$, where $v^*(u) = v^*(w) = c \in R_k$ (giving $v^*(g_j) = c$).
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Process the gates of $D$ in topological order. Whenever a join gate $g_j = u \vee w$ satisfies $v^*(u) = v^*(u \vee w)$, replace every later wire reference $\mathrm{gate}(j, f)$ (including $\mathrm{out}$ if applicable) by the wire reference $u$ with sign bit flipped by $f$ (if $u = \mathrm{inp}(v, f_u)$ this yields $\mathrm{inp}(v, f \oplus f_u)$, and if $u = \mathrm{gate}(j', f_u)$ this yields $\mathrm{gate}(j', f \oplus f_u)$). Proceed symmetrically whenever $v^*(w) = v^*(u \vee w)$. Because $u \le u \vee w$ pointwise on $M_k^n$ and $\wedge$, $\vee$, and $P$ are monotone (Lemma~\ref{lem:standing}(i)), each replacement satisfies $D_{\mathrm{new}}(x) \le D_{\mathrm{old}}(x)$ for every $x \in M_k^n$ while leaving $v^*(r)$ unchanged on all remaining gates and on $\mathrm{out}$. When $D$ is $\leafP$, every reference to gate $j$ carries $f = 0$, so replacing $\mathrm{gate}(j, 0)$ by $u$ leaves every gate reference sign equal to $0$ and preserves $\leafP$.
+
+Next delete every gate unreachable from $\mathrm{out}$, reindexing the surviving gates in topological order to obtain $D'$ with $S(D') \le S(D)$. Then $D'(x) \le D(x)$ on $M_k^n$ and $D'(x^*) = v^*(\mathrm{out}) = \top$, establishing~(i) and~(ii).
+
+For~(iii), note that any meet gate with a $\bot$-target input has target value $\bot$, and any join gate with a $\bot$-target input $u$ satisfies $v^*(u \vee w) = v^*(w)$ and was already bypassed. Since $v^*(\mathrm{out}) = \top \ne \bot$, backward induction from $\mathrm{out}$ shows that no reachable gate in $D'$ has target value $\bot$.
+
+For~(iv), every surviving join gate $g_j = u \vee w$ satisfies $v^*(u) \ne \bot$, $v^*(w) \ne \bot$, $v^*(u) \ne v^*(u \vee w)$, and $v^*(w) \ne v^*(u \vee w)$. Neither input can target $\top$ (which would force $v^*(u \vee w) = \top$), and the two inputs cannot target the same atom (which would force $v^*(u \vee w) = v^*(u)$). Hence $v^*(u)$ and $v^*(w)$ are distinct atoms in $R_k$, and $v^*(g_j) = \top$.
+
+For~(v), every surviving meet gate $g_j = u \wedge w$ has $v^*(g_j) \ne \bot$, so neither input targets $\bot$ and the two inputs cannot target distinct atoms in $R_k$, leaving precisely the three types $\Mtt$, $\Mta$, and $\Maa$.
+\end{proof}
+
+\begin{lemma}[Exact top-gate accounting identity]\label{lem:I2}
+Let $D' \in \Dag(n)$ be a target-pruned DAG produced by Lemma~\ref{lem:I1}. Let $J$ be the number of surviving join gates, let $\Mtt$, $\Mta$, and $A$ denote the numbers of $\Mtt$, $\Mta$, and $\Maa$ meet gates respectively, let $o$ be the output gate, and define the excess target-$\top$ fan-out
+\[
+\Ftop \;:=\; \outdeg(o) + \sum_{\substack{g \ne o \\ v^*(g) = \top}} (\outdeg(g) - 1) \;\ge\; 0,
+\]
+where $\outdeg(g)$ counts the number of gate input slots ($\ell_{j'}, r_{j'}$) in $D'$ referencing gate $g$. Then $J \ge 1$,
+\begin{equation}\label{eq:top-slot-balance}
+2\Mtt + \Mta \;=\; (J + \Mtt - 1) + \Ftop,
+\end{equation}
+and therefore
+\begin{equation}\label{eq:I1-identity}
+S(D') \;=\; J + \Mtt + \Mta + A \;=\; 2J - 1 + A + \Ftop \;\ge\; 2J - 1 + A.
+\end{equation}
+Equality $S(D') = 2J - 1 + A$ holds if and only if $\Ftop = 0$, meaning $\outdeg(o) = 0$ and $\outdeg(g) = 1$ for every other target-$\top$ gate $g \ne o$.
+\end{lemma}
+
+\begin{proof}
+Every input literal evaluates to an atom in $R_k$ at $x^*$, whereas $v^*(\mathrm{out}) = \top$, so $\mathrm{out}$ references a gate $o$ with $v^*(o) = \top$. Because meet gates whose inputs target atoms never produce $\top$, at least one surviving join gate must exist, so $J \ge 1$.
+
+The number of target-$\top$ gates in $D'$ is $T := J + \Mtt$. By reachability (Lemma~\ref{lem:I1}(ii)), every target-$\top$ gate $g \ne o$ satisfies $\outdeg(g) \ge 1$, so $\Ftop \ge 0$ and
+\[
+\sum_{v^*(g) = \top} \outdeg(g) \;=\; (T - 1) + \Ftop \;=\; (J + \Mtt - 1) + \Ftop.
+\]
+Every outgoing edge from a target-$\top$ gate enters a target-$\top$ input slot of another gate. By Lemma~\ref{lem:I1}(iv)--(v), surviving joins and $\Maa$ gates have $0$ target-$\top$ input slots, each $\Mtt$ gate has $2$, and each $\Mta$ gate has $1$. Counting target-$\top$ input slots yields~\eqref{eq:top-slot-balance}. Subtracting $\Mtt$ gives $\Mtt + \Mta = J - 1 + \Ftop$, and substituting into $S(D') = J + \Mtt + \Mta + A$ yields~\eqref{eq:I1-identity} and the equality characterization.
+\end{proof}
+
+\subsection{Block, Neutral, Cross-Bucket, and Extremal-Join Lower Bounds}\label{subsec:unrestricted-lb}
+
+In a target-pruned DAG $D'$, every $\Maa$ gate targets a single atom $c \in R_k$, partitioning $A$ into
+\[
+A \;=\; \sum_{i=0}^{b-1} \mu_i + \mu_B,
+\]
+where $\mu_i$ counts $\Maa$ gates targeting $\{a_i, P a_i\}$ ($0 \le i < b$) and $\mu_B$ counts neutral $\Maa$ gates targeting $e$ (note $\mu_B = 0$ when $h = 0$ in a constant-free DAG because no input targets $e$). Likewise, every surviving join gate $u \vee w$ has two distinct target atoms in $R_k$, partitioning $J$ into
+\[
+J \;=\; \sum_{i=0}^{b-1} d_i + E_{\mathrm{join}} + J_{\mathrm{cross}},
+\]
+where $d_i$ counts \emph{internal $i$-joins} (joining target $a_i$ with $P a_i$), $E_{\mathrm{join}}$ counts \emph{neutral joins} (joining target $e$ with a non-fixed target atom in $\bigcup_{i=0}^{b-1} \{a_i, P a_i\}$), and $J_{\mathrm{cross}}$ counts \emph{cross joins} (joining two non-fixed target atoms from distinct occupied blocks $i \ne j$).
+
+\begin{lemma}[Occupied-block contribution]\label{lem:I3}
+Let $k \ge b \ge 1$, $n \ge 1$, and $g \in \Cell(k, n)$ satisfy either $b \ge 2$ or $(b = 1 \text{ and } c_0 \ge 2)$. In any target-pruned DAG $D'$ for $g$, fix an occupied block $i \in \{0, \dots, b - 1\}$. Define a vertex representative $\rho(r) \in C_i$ for every wire $r$ targeting $\{a_i, P a_i\}$ and an undirected graph $G_i$ on vertex set $C_i$ with $\mu_i$ edges by the following induction.
+\begin{itemize}
+\item For an input wire $r = \mathrm{inp}(j, f)$ with $j \in C_i$, set $\rho(r) := j$.
+\item For an $\Mta$ gate $g_q = t \wedge u$ with $v^*(t) = \top$ and $v^*(u) \in \{a_i, P a_i\}$, set $\rho(g_q) := \rho(u)$.
+\item For an $\Maa$ gate $g_q = u \wedge w$ targeting $\{a_i, P a_i\}$, add the edge $\{\rho(u), \rho(w)\}$ to $G_i$ and set $\rho(g_q) := \rho(u)$.
+\item Wire sign $P$ leaves $\rho$ unchanged.
+\end{itemize}
+Let $t_i \ge 1$ be the number of connected components of $G_i$. Then
+\begin{equation}\label{eq:I2-I3}
+\mu_i \;\ge\; c_i - t_i, \qquad d_i \;\ge\; 2t_i - 1 \;\ge\; 1, \qquad \mu_i + 2d_i \;\ge\; c_i + 3t_i - 2 \;\ge\; c_i + 1.
+\end{equation}
+Equality $\mu_i + 2d_i = c_i + 1$ forces $t_i = 1$, $\mu_i = c_i - 1$, and $d_i = 1$. Whenever $d_i \ge 2$, one has $\mu_i + 2d_i \ge c_i + 3$.
+\end{lemma}
+
+\begin{proof}
+Since $G_i$ has $c_i$ vertices, $\mu_i$ edges, and $t_i$ connected components, the spanning-forest bound gives $\mu_i \ge c_i - t_i$.
+
+First we show that each connected component $K$ of $G_i$ contains both representatives $\rho(u), \rho(w)$ of at least one internal $i$-join $q = u \vee w$ (yielding at least $t_i$ intra-component internal $i$-joins). Fix a component $K$ and pick a coordinate $j \in K$. Consider the singleton-active atom word $w^{(j)} \in R_k^n$ defined by $w^{(j)}_j = x^*_j$ and $w^{(j)}_v = e$ for all $v \ne j$. Because $b \ge 2$ or $c_0 \ge 2$, $w^{(j)}$ is neither in $g$ nor disjoint-support, so $w^{(j)}$ is a required bottom word and $D'(w^{(j)}) = \bot \notin \upE e$. Because $v^*(\mathrm{out}) = \top$, let $q = u \vee w$ be the first surviving join gate in topological order with $q(w^{(j)}) \notin \upE e$. Every target-$\top$ gate strictly preceding $q$ evaluates in $\upE e$ (since $\Mtt$ preserves $\upE e$). By induction up to $q$, every atomic wire whose target lies outside $\{a_i, P a_i\}$, and every block-$i$ atomic wire with representative outside $K$, relies only on input coordinates $v \ne j$ (each equal to $e$) combined through $\Maa$ gates and $\Mta$ gates with target-$\top$ inputs in $\upE e$. Since $e \wedge e = \top \wedge e = e$, every such atomic wire evaluates to $e$ at $w^{(j)}$. If $u(w^{(j)}) = e$ or $w(w^{(j)}) = e$, then $q(w^{(j)}) \in \upE e$, contradicting the choice of $q$. Hence both $u$ and $w$ are block-$i$ atomic wires with $\rho(u), \rho(w) \in K$, and since $v^*(u) \ne v^*(w)$, $q$ is an internal $i$-join with both endpoints in $K$.
+
+Next let $H_i$ be the multigraph on the $t_i$ components of $G_i$ obtained by placing an edge between the components of $\rho(u)$ and $\rho(w)$ for each internal $i$-join $u \vee w$ whose endpoints lie in distinct components. Suppose for contradiction that $H_i$ is disconnected, so the vertices of $C_i$ split into two nonempty component unions $U \sqcup V$ with no $\Maa$ edge and no internal $i$-join crossing between $U$ and $V$. Let $w' \in R_k^n$ be obtained from $x^*$ by applying $P$ to every coordinate in $U$ while keeping all other coordinates unchanged. Since $U, V \subseteq C_i$ are both nonempty, block $i$ is inconsistent at $w'$, so $D'(w') = \bot$. We claim by topological induction on $D'$ that at $w'$, (a) every target-$\top$ gate evaluates to $\top$, (b) every block-$i$ atomic wire $r$ with $\rho(r) \in U$ evaluates to $P(v^*(r))$, and (c) every other atomic wire $r$ evaluates to $v^*(r)$. For inputs this holds by construction of $w'$. Both $\Mtt$ and $\Mta$ gates preserve (a)--(c) because $\top$ is an identity for $\wedge$. Every block-$i$ $\Maa$ gate has both inputs in the same component of $G_i$, hence both in $U$ or both outside $U$, while every $\Maa$ gate outside block $i$ has both inputs outside $U$, preserving (b)--(c). Every surviving join $u \vee w$ has either both arms in $U$ (evaluating to $P(v^*(u)) \vee P(v^*(w)) = \top$), neither arm in $U$ (evaluating to $v^*(u) \vee v^*(w) = \top$), or one arm in $U$ and the other outside block $i$ (so $P(v^*(u)) \in \{a_i, P a_i\}$ remains distinct from $v^*(w)$, again giving $\top$). Thus $D'(w') = \top$, contradiction. Therefore $H_i$ is connected and contains at least $t_i - 1$ inter-component internal $i$-joins.
+
+Summing intra-component and inter-component internal $i$-joins gives $d_i \ge t_i + (t_i - 1) = 2t_i - 1 \ge 1$, and therefore
+\[
+\mu_i + 2d_i \;\ge\; (c_i - t_i) + 2(2t_i - 1) \;=\; c_i + 3t_i - 2 \;\ge\; c_i + 1.
+\]
+Equality $\mu_i + 2d_i = c_i + 1$ forces $t_i = 1$, $\mu_i = c_i - 1$, and $d_i = 1$. If $d_i \ge 2$ and $t_i = 1$, then $\mu_i + 2d_i \ge (c_i - 1) + 4 = c_i + 3$. If $t_i \ge 2$, then $\mu_i + 2d_i \ge c_i + 3t_i - 2 \ge c_i + 4 > c_i + 3$.
+\end{proof}
+
+\begin{lemma}[Neutral-coordinate contribution]\label{lem:I4}
+Let $k \ge b \ge 1$, $n \ge 2$, and $g \in \Cell(k, n)$ have $h \ge 1$ neutral coordinates. In any target-pruned DAG $D'$ for $g$, let $\mu_B$ count neutral $\Maa$ gates (targeting $e$) and let $E_{\mathrm{join}}$ count surviving neutral joins. Then
+\begin{equation}\label{eq:I4-neutral}
+\mu_B + 2 E_{\mathrm{join}} \;\ge\; h + 2.
+\end{equation}
+Moreover, equality $\mu_B + 2 E_{\mathrm{join}} = h + 2$ forces $\mu_B = h$, $E_{\mathrm{join}} = 1$, and zero tree components in the neutral signed graph $G_B$ defined in the proof below.
+\end{lemma}
+
+\begin{proof}
+Assign a signed representative $(\nu(r), \sigma(r)) \in B \times \{0, 1\}$ to every wire $r$ targeting $e$ and build a signed undirected graph $G_B$ on vertex set $B$ ($|B| = h$) with $\mu_B$ edges by the following induction.
+\begin{itemize}
+\item Input wire $\mathrm{inp}(v, f)$ ($v \in B$) receives $(v, f)$.
+\item A $P$-wire flips the sign bit $\sigma$.
+\item An $\Mta$ gate $t \wedge u$ targeting $e$ inherits $(\nu(u), \sigma(u))$.
+\item A neutral $\Maa$ gate $u \wedge w$ adds an edge $\{\nu(u), \nu(w)\}$ labeled with sign $\sigma(u) \oplus \sigma(w)$ to $G_B$ and receives representative $(\nu(u), \sigma(u))$.
+\end{itemize}
+Let $r \ge 0$ be the number of tree components of $G_B$. Because every non-tree connected component has at least as many edges as vertices while each tree component on $s$ vertices has $s - 1$ edges, summing over components yields $\mu_B \ge h - r$.
+
+Suppose first that $r \ge 1$, and fix any tree component $K$ of $G_B$. Since $K$ is a tree, there exists a sign assignment $\tau : K \to \{0, 1\}$ satisfying $\tau(v) \oplus \tau(w) = s_e$ for every edge $e = \{v, w\}$ of $K$ with label $s_e$. For each of the $2b$ non-fixed target atoms $\alpha \in \bigcup_{i=0}^{b-1} \{a_i, P a_i\}$, define $x^{(K, \alpha)} \in R_k^n$ by setting $x_v = P^{\tau(v)}(\alpha)$ for $v \in K$ and $x_v = x^*_v$ for all $v \notin K$. Because $b \ge 1$, $K \ne \emptyset$, and $\alpha \ne e$, $x^{(K, \alpha)}$ is a required bottom word, so $D'(x^{(K, \alpha)}) = \bot$. By induction on gate index, at $x^{(K, \alpha)}$ every neutral wire with $\nu(r) \in K$ evaluates to $P^{\sigma(r) \oplus \tau(\nu(r))}(\alpha)$ before the first target-$\top$ gate failing to evaluate to $\top$. Every $\Maa$ edge inside $K$ aligns its two arms by definition of $\tau$, so the first target-$\top$ gate failing to evaluate to $\top$ must be a neutral join whose neutral arm lies in $K$ and evaluates to the same atom as its non-fixed partner $\beta \in \bigcup_i \{a_i, P a_i\}$, which determines $\alpha = P^{\sigma(r) \oplus \tau(\nu(r))}(\beta)$ uniquely. Each neutral join with neutral arm in $K$ can block at most one of the $2b$ choices of $\alpha$, so $K$ accounts for at least $2b$ neutral joins. Because distinct tree components are disjoint, $E_{\mathrm{join}} \ge 2br$, and thus
+\[
+\mu_B + 2 E_{\mathrm{join}} \;\ge\; (h - r) + 4br \;=\; h + (4b - 1)r \;\ge\; h + 3 \;>\; h + 2.
+\]
+
+Now suppose $r = 0$, so $\mu_B \ge h$. If $E_{\mathrm{join}} = 0$, then no neutral wire can ever enter a target-$\top$ gate (nor influence any non-neutral atomic wire), so by reachability from $\mathrm{out}$ the pruned DAG $D'$ does not depend on any coordinate in $B$. Replacing $x^*_v = e$ by $a_0$ on all $v \in B$ produces a required bottom word on which $D'$ still evaluates to $\top$, a contradiction. Hence $E_{\mathrm{join}} \ge 1$ and $\mu_B + 2 E_{\mathrm{join}} \ge h + 2$, with equality forcing $\mu_B = h$, $E_{\mathrm{join}} = 1$, and $r = 0$.
+\end{proof}
+
+\begin{lemma}[Signed cross-bucket lower bound]\label{lem:I5}
+Let $k \ge b \ge 2$, $n \ge b$, and $g \in \Cell(k, n)$. For every unordered pair $\{i, j\}$ ($0 \le i < j < b$) and every sign $\mathrm{flip} \in \{0, 1\}$, any target-pruned DAG $D'$ for $g$ contains at least one surviving cross join in signed cross bucket $(i, j, \mathrm{flip})$, meaning a join whose target inputs are $\{a_{i, s_1}, a_{j, s_2}\}$ with $s_1 \oplus s_2 = \mathrm{flip}$. Consequently $J_{\mathrm{cross}} \ge b(b - 1)$.
+\end{lemma}
+
+\begin{proof}
+Fix $0 \le i < j < b$ and $\mathrm{flip} \in \{0, 1\}$, and consider the block-merging map $\varphi = \varphi_{i, j, \mathrm{flip}} : M_k \to M_k$ from Section~\ref{subsec:baseline}. The word $\varphi(x^*) \in R_k^n$ merges orbits $i$ and $j$ and therefore has $b - 1$ occupied orbits, making it a required bottom word with $D'(\varphi(x^*)) = \bot$. If $D'$ contains no surviving join in bucket $(i, j, \mathrm{flip})$, then every surviving join $u \vee w$ has $\varphi(v^*(u)) \ne \varphi(v^*(w))$ and hence satisfies $\varphi(v^*(u) \vee v^*(w)) = \top = \varphi(v^*(u)) \vee \varphi(v^*(w))$. Since $\varphi$ also commutes with $P$ and preserves all target-pruned meet types $\Mtt$, $\Mta$, and $\Maa$, topological induction gives $g_q(\varphi(x^*)) = \varphi(v^*(g_q))$ for every gate $q$ of $D'$. In particular $D'(\varphi(x^*)) = \varphi(\top) = \top$, a contradiction. Summing over the $\binom{b}{2}$ pairs and $2$ signs yields $J_{\mathrm{cross}} \ge b(b - 1)$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:I2}--\ref{lem:I5} yields the base lower bound for all $b \ge 2$,
+\begin{align}
+S(D') &\;=\; 2J_{\mathrm{cross}} + \sum_{i=0}^{b-1} (\mu_i + 2d_i) + (\mu_B + 2 E_{\mathrm{join}}) - 1 + \Ftop \notag \\
+&\;\ge\; 2b(b - 1) + \sum_{i=0}^{b-1} (c_i + 1) + (h + 2)[\,h \ge 1\,] - 1 + \Ftop \notag \\
+&\;=\; 2b^2 + n - b - 1 + 2[\,h \ge 1\,] + \Ftop. \label{eq:I5-base}
+\end{align}
+Note that the first equality of~\eqref{eq:I5-base} holds unconditionally (including for constant-$e$-augmented DAGs at $h = 0$ where $\mu_B + 2 E_{\mathrm{join}} \ge 0$), while the inequality drops $\mu_B + 2 E_{\mathrm{join}}$ to $0$ when $h = 0$. When $h \ge 1$ and $b \ge 2$, equation~\eqref{eq:I5-base} already gives $\SDAG(k, g) \ge 2b^2 + n - b + 1$ (which equals $n + 7$ at $b = 2$). The remaining cases ($h = 0$ with $b \ge 2$, and $b = 1$) are closed by the following sharpenings.
+
+\begin{lemma}[Extremal-join sharpenings at $h = 0$ and $b = 1$ lower bounds]\label{lem:I6}
+Let $k \ge b \ge 1$, $n \ge 1$, and $g \in \Cell(k, n)$.
+\begin{enumerate}
+\item \emph{Last-join sharpening ($b \ge 2$, $h = 0$).} $\SDAG(k, g) \ge 2b^2 + n - b$.
+\item \emph{First-internal-join sharpening ($b = 2$, $h = 0$).} Every target-pruned DAG $D'$ for $g$ has some block $i \in \{0, 1\}$ with $d_i \ge 2$, and consequently $\SDAG(k, g) \ge n + 7$.
+\item \emph{Single-block regimes ($b = 1$).} $\SDAG(k, g) \ge n$ when $h = 0$, $\SDAG(k, g) \ge n + 1$ when $h \ge 1$ and $c_0 = 1$, and $\SDAG(k, g) \ge n + 2$ when $h \ge 1$ and $c_0 \ge 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), suppose $b \ge 2$, $h = 0$, and $S(D') = 2b^2 + n - b - 1$ achieves equality in~\eqref{eq:I5-base}. Equality forces $\Ftop = 0$, $d_i = 1$ for every $0 \le i < b$, and exactly one surviving join in each signed cross bucket $(i, j, \mathrm{flip})$. Let $q$ be the last surviving join gate in topological order. Because $D'$ is reachable from $\mathrm{out}$ and no join gate follows $q$, no atom-valued gate computed after $q$ can feed into any target-$\top$ gate. Combined with $\Ftop = 0$ (so $\outdeg(o) = 0$ and every other target-$\top$ gate has $\outdeg = 1$), the unique directed path from $q$ to the output gate $o$ consists solely of $\Mtt$ gates whose side inputs do not depend on $q$.
+\begin{itemize}
+\item If $q$ is the unique join in signed cross bucket $(i, j, \mathrm{flip})$, apply $\varphi = \varphi_{i, j, \mathrm{flip}}$ to $x^*$. Every gate not depending on $q$ preserves $\varphi$, so all side inputs along the $\Mtt$-path from $q$ to $o$ evaluate to $\top$, while $q(\varphi(x^*))$ evaluates to a single non-fixed atom $c \in \{a_i, P a_i\}$. Walking up the $\Mtt$-path (possibly applying wire $P$) gives $o(\varphi(x^*)) \in \{c, P c\} \ne \bot$, contradicting $D'(\varphi(x^*)) = \bot$.
+\item If $q$ is the unique internal join of block $i$, apply the block-erasing map $\varepsilon_i$ to $x^*$. Because $h = 0$, $D'$ has no neutral joins, so every surviving join other than $q$ preserves $\varepsilon_i$. Every gate not depending on $q$ therefore preserves $\varepsilon_i$, all side inputs along the $\Mtt$-path evaluate to $\top$, and $q(\varepsilon_i(x^*)) = e \vee e = e$. Walking up the $\Mtt$-path gives $o(\varepsilon_i(x^*)) = e \ne \bot$, contradicting $D'(\varepsilon_i(x^*)) = \bot$ (which holds since $b \ge 2$ keeps at least one other block non-fixed).
+\end{itemize}
+Thus equality in~\eqref{eq:I5-base} is impossible, proving $\SDAG(k, g) \ge 2b^2 + n - b$.
+
+For~(ii), let $b = 2$ and $h = 0$, and let $q$ be the first internal join in topological order in $D'$. Without loss of generality $q$ is an internal join of block $0$. Consider the required bottom word $x' := \varepsilon_1(x^*)$, which retains $x^*$ on block $0$ and sets every coordinate of block $1$ to $e$. Suppose for contradiction that $d_0 = 1$, so no internal join of block $0$ occurs strictly after $q$. We establish two invariants by topological induction on $D'$ at $x'$.
+\begin{enumerate}[label=(\alph*)]
+\item For every gate strictly preceding $q$, every target-$\top$ gate evaluates to $\top$, every block-$1$ atomic wire evaluates to $e$, and every block-$0$ atomic wire $r$ evaluates to $v^*(r) \in \{a_0, P a_0\}$. Indeed, no internal join precedes $q$, every cross join preceding $q$ evaluates to $\{a_0, P a_0\} \vee e = \top$, and $\Mtt$, $\Mta$, and $\Maa$ preserve these values.
+\item At $q$ itself, both arms precede $q$ and therefore evaluate to $a_0$ and $P a_0$, giving $q(x') = a_0 \vee P a_0 = \top \in \upE e$. For every gate at or after $q$, every target-$\top$ gate evaluates in $\upE e = \{e, \top\}$, every block-$1$ atomic wire evaluates to $e$, and every block-$0$ atomic wire $r$ evaluates in $\{v^*(r), \bot\}$. Indeed, $\Mtt$ preserves $\upE e$, $\Mta$ and $\Maa$ preserve $e$ on block $1$ (since $\upE e \wedge e = e \wedge e = e$) and preserve $\{v^*(r), \bot\}$ on block $0$, any block-$1$ internal join evaluates to $e \vee e = e \in \upE e$, any cross join evaluates to $\{v^*(r), \bot\} \vee e \subseteq \{e, \top\} = \upE e$, and no block-$0$ internal join appears strictly after $q$ since $d_0 = 1$.
+\end{enumerate}
+Hence $D'(x') = o(x') \in \upE e$, contradicting $D'(x') = \bot$. Therefore $d_0 \ge 2$, which by Lemma~\ref{lem:I3} raises $\mu_0 + 2d_0$ from $c_0 + 1$ to at least $c_0 + 3$, adding $+2$ to~\eqref{eq:I5-base} and giving $S(D') \ge (n + 5) + 2 = n + 7$.
+
+For~(iii), let $b = 1$. When $h = 0$ and $c_0 = 1$ ($n = 1$), Lemma~\ref{lem:I2} gives $J \ge 1$ and hence $S(D') \ge 2(1) - 1 = 1 = n$. When $h = 0$ and $c_0 \ge 2$, Lemmas~\ref{lem:I2} and~\ref{lem:I3} give $S(D') \ge (c_0 + 1) - 1 = c_0 = n$. When $h \ge 1$ and $c_0 \ge 2$, Lemmas~\ref{lem:I2}, \ref{lem:I3}, and~\ref{lem:I4} give $S(D') \ge (c_0 + 1) + (h + 2) - 1 = n + 2$. Finally, when $h \ge 1$ and $c_0 = 1$ ($n = h + 1$), Lemmas~\ref{lem:I2} and~\ref{lem:I4} give $S(D') \ge (h + 2) - 1 = h + 1 = n$. If equality $S(D') = n$ held, it would force $\Ftop = 0$, $d_0 = 0$, $\mu_B = h$, and $E_{\mathrm{join}} = 1$, hence $J = 1$ and $\Mtt + \Mta = J - 1 + \Ftop = 0$. The output gate $o$ would then be the single neutral join $E_{\mathrm{arm}} \vee u_0'$ with $u_0' \in \{u_0, P u_0\}$. Evaluating at the required bottom word $x$ with $u_0 = a_0$ and $x_v = a_0$ for all $v \in B$ gives $u_0' \in \{a_0, P a_0\}$ and hence $o(x) \in \{a_0, P a_0, \top\} \ne \bot$, a contradiction. Thus $\SDAG(k, g) \ge n + 1$.
+\end{proof}
+
+\subsection{Matching Upper-Bound Constructions}\label{subsec:unrestricted-ub}
+
+We now exhibit three numbered construction environments covering all four circuit families (single-block $h = 0$, single-block $h \ge 1$, multi-block mixed together with $b = 2, h = 0$, and cyclic $b \ge 3, h = 0$), matching every case of~\eqref{eq:thm-I} and completing the proof of Theorem~\ref{thm:I}.
+
+\begin{construction}[Single-block optimal circuits for $b = 1$]\label{con:I-b1}
+Let $b = 1$, $c_0 \ge 1$, $h \ge 0$, and $n = c_0 + h$. Build $Z_0$ ($c_0 - 1$ gates) and, when $h \ge 1$, the neutral detector $E$ ($h$ gates) from~\eqref{eq:neut-detector}.
+\begin{enumerate}
+\item For $h = 0$, output $G := Z_0 \vee P Z_0$, using $(c_0 - 1) + 1 = n$ gates.
+\item For $h \ge 1$ and $c_0 = 1$ ($n = h + 1$), compute $J := E \vee u_0$ and output $G := J \wedge P J$, using $h + 2 = n + 1$ gates.
+\item For $h \ge 1$ and $c_0 \ge 2$, compute $A := Z_0 \wedge (E \vee P u_0)$ and output $G := A \vee P A$, using $(c_0 - 1) + h + 3 = n + 2$ gates.
+\end{enumerate}
+\end{construction}
+
+\begin{proof}[Verification of Construction~\ref{con:I-b1}]
+Cases~(i) and~(ii) are already verified in~\cite{Yang2026R28} (in~(ii), $J = \top$ on $g$, $J = e$ when $u_0 = e$ since $E \in \{e, \bot\}$ gives $E \vee e = e$, and $J = u_0 \in \Anf$ when $u_0 \ne e$ and $E = \bot$, so $J \wedge P J$ outputs $\top$, $e$, and $\bot$ respectively). In case~(iii), if block $0$ is inconsistent then $Z_0 = \bot$, so $A = \bot$ and $G = \bot$. If block $0$ is consistent with common value $u_0 \in R_k$, then $Z_0 = u_0$. On disjoint support ($u_0 = e$), $E \in \{e, \bot\}$ gives $E \vee e = e$, so $A = e$ and $G = e$. On $g$ ($u_0 \in \Anf$, $E = e$), $E \vee P u_0 = \top$, so $A = u_0$ and $G = u_0 \vee P u_0 = \top$. On a required bottom word with consistent block ($u_0 \in \Anf$, $E = \bot$), $E \vee P u_0 = P u_0$, so $A = u_0 \wedge P u_0 = \bot$ and $G = \bot$.
+\end{proof}
+
+\begin{construction}[Optimal circuits for $b \ge 2$ mixed and $b = 2$, $h = 0$]\label{con:I-mixed}
+Let $k \ge b \ge 2$ and either $h \ge 1$ or $(b = 2 \text{ and } h = 0)$. Compute $Z_0, \dots, Z_{b-1}$ ($m - b$ gates) and, when $h \ge 1$, the neutral detector $E$ ($h$ gates). Define recursively
+\[
+T_0 \;:=\; \begin{cases}
+E \vee u_0, & h \ge 1, \\
+u_0 \vee P u_0, & h = 0,
+\end{cases}
+\qquad
+A_i \;:=\; Z_i \wedge T_{i-1}, \qquad T_i \;:=\; A_i \vee P A_i \qquad (1 \le i \le b - 1),
+\]
+and set
+\[
+W \;:=\; P Z_0 \wedge T_{b-1} \wedge \bigwedge_{0 \le p < q < b} \bigl((u_p \vee u_q) \wedge (u_p \vee P u_q)\bigr), \qquad G \;:=\; W \vee P W.
+\]
+The total binary-gate count is
+\[
+(m - b) + h + 1 + 2(b - 1) + b(b - 1) + \bigl(b(b - 1) + 1\bigr) + 1 \;=\; 2b^2 + n - b + 1,
+\]
+which specializes to $n + 7$ at $b = 2$ (for both $h = 0$ and $h \ge 1$).
+\end{construction}
+
+\begin{proof}[Verification of Construction~\ref{con:I-mixed}]
+If block $0$ is inconsistent ($Z_0 = \bot$), then $P Z_0 = \bot$, so $W = G = \bot$. If some block $i \ge 1$ is inconsistent ($Z_i = \bot$), then $A_i = T_i = \bot$ and induction gives $T_{b-1} = \bot$, so $W = G = \bot$. Assume henceforth that every block is consistent, so $Z_i = u_i \in R_k$ for all $0 \le i < b$.
+
+On $g$ (all $u_i$ in distinct non-fixed orbits, and $E = e$ when $h \ge 1$), induction gives $T_i = \top$ for all $i$, every cross join evaluates to $\top$, so $W = P u_0$ and $G = P u_0 \vee u_0 = \top$. On disjoint support (all $u_i = e$), $E \in \{e, \bot\}$ gives $T_0 = E \vee e = e$ (when $h \ge 1$) or $e \vee e = e$ (when $h = 0$), so every downstream wire evaluates to $e$ (regardless of $E$), yielding $W = e$ and $G = e$.
+
+Consider any remaining required bottom word $x \in R_k^n$.
+\begin{itemize}
+\item \emph{Missing block $0$ ($u_0 = e$) with some occupied block.} Let $i \ge 1$ be the least index with $u_i \ne e$. Then $T_0 = e$ and inductively $T_{i-1} = e$, so $A_i = u_i \wedge e = \bot$, forcing $T_{b-1} = \bot$ and $W = G = \bot$.
+\item \emph{Occupied block $0$ ($u_0 \ne e$) with some missing block.} Let $i \ge 1$ be the least index with $u_i = e$. If $i = 1$ and $h \ge 1$ with $E = \bot$, then $T_0 = u_0$, so $A_1 = e \wedge u_0 = \bot$ and $T_{b-1} = \bot$. Otherwise $T_{i-1} \in \{\top, \bot\}$, giving $A_i = T_i \in \{e, \bot\}$, and subsequent steps keep $T_j \in \{e, \bot\}$ (since $u_j \wedge e \in \{e, \bot\}$ and $u_j \wedge \bot = \bot$). Thus $T_{b-1} \in \{e, \bot\}$, so $W \le P u_0 \wedge T_{b-1} = \bot$ and $G = \bot$.
+\item \emph{All blocks occupied in distinct orbits, $h \ge 1$, and $E = \bot$.} Here $T_0 = \bot \vee u_0 = u_0$, so $A_1 = u_1 \wedge u_0 = \bot$ (as $u_1 \ne u_0$), giving $T_{b-1} = \bot$ and $G = \bot$.
+\item \emph{All blocks occupied with a merged pair $p < q$ ($u_q \in \{u_p, P u_p\}$).} One of $u_p \vee u_q$ and $u_p \vee P u_q$ equals $u_p$. If $p = 0$, then $W \le P u_0 \wedge u_0 = \bot$. If $p \ge 1$ and $u_p \ne P u_0$, then $W \le P u_0 \wedge u_p = \bot$. If $p \ge 1$ and $u_p = P u_0$, then the pair $\{0, p\}$ also merges with $u_0 \vee P u_p = u_0$, giving $W \le P u_0 \wedge u_0 = \bot$. In all subcases $G = \bot$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{construction}[Optimal circuits for $b \ge 3$ and $h = 0$]\label{con:I-even}
+Let $k \ge b \ge 3$ and $h = 0$ ($n = m$). Indexing block indices cyclically in $\ZZ_b = \{0, \dots, b - 1\}$, compute $Z_0, \dots, Z_{b-1}$ ($m - b$ gates) and, for each $i \in \ZZ_b$,
+\[
+F_i \;:=\; Z_i \vee \bigl(P Z_i \wedge (u_{i+1} \vee u_{i+2})\bigr), \qquad
+S_i \;:=\; P Z_{i+1} \wedge F_i, \qquad
+H_i \;:=\; P S_{i-1} \vee S_i.
+\]
+For every nonadjacent unordered pair $\{p, r\}$ with $0 \le p < r < b$ and $r - p \notin \{1, b - 1\}$ (an empty set when $b = 3$, omitted by convention), define
+\[
+C_{p, r} \;:=\; u_{p+1} \vee \bigl(P u_{r+1} \wedge (u_p \vee u_r)\bigr).
+\]
+Set
+\[
+V \;:=\; \Bigl(\bigwedge_{i \in \ZZ_b} H_i\Bigr) \wedge \Bigl(\bigwedge_{\{p, r\} \text{ nonadj.}} C_{p, r}\Bigr), \qquad G \;:=\; V \wedge P V.
+\]
+The total binary-gate count is
+\[
+(m - b) + 3b + b + b + 3\frac{b(b - 3)}{2} + \Bigl(b + \frac{b(b - 3)}{2} - 1\Bigr) + 1 \;=\; 2b^2 + n - b.
+\]
+\end{construction}
+
+\begin{proof}[Verification of Construction~\ref{con:I-even}]
+If any block $i$ is inconsistent ($Z_i = \bot$), then $F_i = \bot$, hence $S_i = \bot$ and $S_{i-1} = P Z_i \wedge F_{i-1} = \bot$, giving $H_i = P S_{i-1} \vee S_i = \bot$ and $V = G = \bot$. Assume henceforth that all blocks are consistent, so $Z_i = u_i \in R_k$ for all $i \in \ZZ_b$.
+
+On $g$, every $F_i = \top$, $S_i = P u_{i+1}$, $H_i = u_i \vee P u_{i+1} = \top$, and $C_{p, r} = \top$, giving $V = G = \top$. On disjoint support ($u_i = e$ for all $i$), every wire evaluates to $e$, giving $V = G = e$.
+
+On every remaining required bottom word $x \in R_k^n$, it suffices to show that $V \in \{\bot\} \cup \Anf$, because $c \wedge P c = \bot$ for every $c \in \Anf$. Note that $S_i \le P u_{i+1}$ always holds, whence $H_i \le u_i \vee P u_{i+1}$.
+\begin{itemize}
+\item \emph{Missing blocks.} Suppose at least one $u_i = e$ and at least one $u_j \ne e$.
+  \begin{enumerate}
+  \item If two consecutive blocks are missing immediately after an occupied block ($u_i \ne e$, $u_{i+1} = u_{i+2} = e$), then $F_i = u_i \vee (P u_i \wedge e) = u_i$ and $S_i = e \wedge u_i = \bot$, so $H_i = P S_{i-1} \le u_i \in \Anf$, forcing $V \in \{\bot, u_i\}$.
+  \item If at least two blocks are missing with no two consecutive (possible only for $b \ge 4$), choose two missing indices $0 \le p < r < b$. They are automatically nonadjacent, and both $u_{p+1}, u_{r+1}$ are non-fixed. Thus $C_{p, r} = u_{p+1} \vee (P u_{r+1} \wedge e) = u_{p+1} \in \Anf$, forcing $V \in \{\bot, u_{p+1}\}$.
+  \item If a unique block $i$ is missing ($u_i = e$ and $u_j \ne e$ for all $j \ne i$), then $F_i = e$ and $S_i = P u_{i+1} \wedge e = \bot$, so $H_{i+1} = P S_i \vee S_{i+1} = S_{i+1} \le P u_{i+2} \in \Anf$ (since $b \ge 3$ implies $i + 2 \not\equiv i \pmod b$), forcing $V \in \{\bot, P u_{i+2}\}$.
+  \end{enumerate}
+\item \emph{All blocks occupied, opposite-sign merge $u_p = P u_r$ ($p \ne r$).} If $\{p, r\}$ is adjacent in $\ZZ_b$, say $r \equiv p + 1 \pmod b$, then $H_p \le u_p \vee P u_{p+1} = u_p \in \Anf$. If $\{p, r\}$ is nonadjacent (so $b \ge 4$), order the shifted nonadjacent pair $\{p - 1 \bmod b,\, r - 1 \bmod b\}$ as $0 \le p' < r' < b$. Then $\{p' + 1, r' + 1\} = \{p, r\} \pmod b$, so $P u_{r'+1} = u_{p'+1}$ and lattice absorption gives $C_{p', r'} = u_{p'+1} \vee (u_{p'+1} \wedge (u_{p'} \vee u_{r'})) = u_{p'+1} \in \Anf$.
+\item \emph{All blocks occupied, same-sign merge $u_p = u_r = c \in \Anf$, no opposite-sign merge.} If $\{p, r\}$ is adjacent, write $\{p, r\} = \{i + 1, i + 2\}$ in $\ZZ_b$. Since no opposite-sign merge occurs, $u_i \ne P c$, so $P u_i \ne c$ and $P u_i \wedge c = \bot$. Hence $F_i = u_i$ and $S_i = P c \wedge u_i = \bot$, giving $H_{i+1} = S_{i+1} \le P u_{i+2} = P c \in \Anf$. If $\{p, r\}$ is nonadjacent ($p < r$), then $u_{r+1} \ne P c$, so $P u_{r+1} \wedge c = \bot$ and $C_{p, r} = u_{p+1} \vee \bot = u_{p+1} \in \Anf$.
+\end{itemize}
+In every case $V \in \{\bot\} \cup \Anf$, so $G = V \wedge P V = \bot$.
+\end{proof}
+
+Combining Lemma~\ref{lem:I6} and~\eqref{eq:I5-base} with Constructions~\ref{con:I-b1}--\ref{con:I-even} completes the proof of Theorem~\ref{thm:I}.

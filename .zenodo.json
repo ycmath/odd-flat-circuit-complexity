@@ -1,0 +1,108 @@
+{
+  "upload_type": "software",
+  "title": "Exact Straight-Line Circuit Complexity of Guards on Odd Flat Carriers (Companion Release 29)",
+  "version": "1.0.0",
+  "publication_date": "2026-12-18",
+  "creators": [
+    {
+      "name": "Yang, Won Chul",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-6447-2688"
+    }
+  ],
+  "description": "Companion Release 29 (v1.0.0, 2026-12-18) of the Dual-Rail Carrier Program (ycmath/odd-flat-circuit-complexity), continuing Companion Release 28 (ycmath/odd-flat-guard-complexity v1.0.0, 10.5281/zenodo.25371940, concept 10.5281/zenodo.25371939; Theorem 6.2(ii) and Open Problem 7.1) from the two-sided circuit bounds max(n - 1, b^2) <= S_DAG(k, g) <= 3b^2 + n - 1 (internal P) and S_DAG^{leaf-P}(k, g) <= 4b^2 + 2m + h - 2b - 1 (leaf-only P) for b >= 2 to a complete zero-open-window exact determination of all four straight-line binary-gate DAG complexity models and simultaneous optimal-size logarithmic-depth bounds over the odd flat carrier algebras (M_k, meet, join, P) for every ambient rank k >= b >= 1 and every cell g in Cell(k, n) with b occupied orbit blocks of sizes c_0, ..., c_{b-1} >= 1 (m = sum_{i=0}^{b-1} c_i >= 1), h >= 0 neutral coordinates, and arity n = m + h >= 1. On carrier-atom words x in R_k^n, an exact guard satisfies the three-case specification G(x) = top for x in g, G(x) = e whenever x has disjoint support from g (x_j = e for every non-neutral coordinate j not in B(g), including e^n and e.g. (e, a_0) at b = c_0 = h = 1), and G(x) = bot on all remaining carrier-atom words; leaf-only-P permits signed input wires directly as output and forbids P on internal gate wires or internal-gate outputs; every constant-free DAG automatically satisfies G(bot^n) = bot and G(e^n) = e, the all-neutral cell b = 0 admits no exact guard, and constant-augmented exactness is defined on carrier-atom words R_k^n while our constant-e upper-bound witness additionally preserves strict boundary safety G(bot^n) = bot. Establishes: (1) Theorem 3.1 (Theorem I, complete exact unrestricted S_DAG(k, g) for all k >= b >= 1): n (b = 1, h = 0), n + 1 (b = 1, h >= 1, c_0 = 1), n + 2 (b = 1, h >= 1, c_0 >= 2), n + 7 (b = 2, h >= 0), 2b^2 + n - b (b >= 3, h = 0), and 2b^2 + n - b + 1 (b >= 3, h >= 1), proved via target-pruning with strict size drop when unpruned (Lem. 3.2 / I1), exact top-gate accounting S = 2J - 1 + A + F_top (Lem. 3.3 / I2), occupied-block graph bounds mu_i + 2d_i >= c_i + 1 with d_i >= 2t_i - 1 under nondegeneracy (b >= 2 or c_0 >= 2; Lem. 3.4 / I3), signed neutral-graph bound mu_B + 2E >= h + 2 for h >= 1 (Lem. 3.5 / I4), b(b - 1) signed cross buckets for b >= 2 (Lem. 3.6 / I5), and h = 0 / b = 1 sharpenings (Lem. 3.7 / I6), matched by Constructions 3.8-3.10; (2) Theorem 4.1 (Theorem J) & Theorems 4.7-4.9 (Theorems C, D, E, complete exact constant-free leaf-only-P DAG complexity S_DAG^{leaf-P}(k, g) with zero open windows): 2n - 1 (b = 1, h = 0), n + 2 (b = 1, h >= 1, c_0 = 1), n + c_0 + 3 (b = 1, h >= 1, c_0 >= 2), 13 (b = 2, h = 0, m = 2), 2m + 8 (b = 2, h = 0, m >= 3), 2m + h + 7 (b = 2, h >= 1, exact via Thm. 4.9 / E & Cons. 4.12 / C2, 12 at m = 2, h = 1), 2b^2 + 2(m - b) + 2 - [m > b] (b >= 3, h = 0, exact via Thm. 4.8 / D & Cons. 4.14 / C1), and 2b^2 + 2(m - b) + h + 2 (b >= 3, h >= 1, exact via Thm. 4.7 / C & Cons. 4.14 / C1), proved via separate-sign block bounds (Lem. 4.2 / J1), joint signed connectivity (Lem. 4.3 / A), final-two-joins isolation (Lem. 4.4 / B), b = 1 neutral filter (Lem. 4.5 / J2), and four oriented cross joins (Lem. 4.6 / J3); plus Proposition 4.15 (Maximal Negative Result N1: C1 and C2 place exactly 1 surviving join in every one of the b(b - 1) signed cross buckets for all b >= 3, h >= 0 and 2/2 for b = 2, h >= 1); (3) Theorem 5.1 (Theorem K) & Theorem 5.3 (Theorem F, boundary-safe Cons. 5.2 / C3): exact {bot, top} elimination gives zero gate reduction in both models, {bot, top, e} gives zero reduction for unrestricted DAGs across all signatures (S_DAG^{bot,top,e} = S_DAG), and leaf-P + e complexity S_DAG^{leaf-P,e}(k, g) equals S_DAG^{leaf-P}(k, g) in every regime except b = 2, h = 0, where boundary-safe C3 achieves the exact optimum 2m + 6 + [m = 2] (11 vs. 13 at m = 2, saving exactly 2 gates); (4) Theorem 5.4 (Theorem G) & Corollary 5.5: automatic ambient-rank lifting from M_b to M_k for every target-pruned b >= 2 exact guard with J <= (b + 1)^2 - 2 (with target-pruning automatic for every size-optimal exact guard, directly lifting all size-optimal constant-free leaf-P circuits in the formalized C1/C2 regimes b >= 3 or b = 2, h >= 1, while b = 2, h = 0 also satisfies J = 7 <= 7 via Lemmas 4.3 & 4.6 and full rank independence S(k, g) = S(b, g) across all k >= b >= 1 follows from the exact formulas); and (5) Simultaneous optimal size and logarithmic depth in both models: Theorem 6.3 (Theorem H, Lem. 6.1, Cons. 6.2 / H-par) proves unconditional ceil(log_2(S + 1)) <= D_opt(k, g) <= ceil(log_2(S + 1)) + 8 (+3 at b = 1, +5 at b = 2 or h >= 1) and C_opt >= 1 at b = c_0 = h = 1; Construction 6.4 and Theorem 6.5 prove unconditional ceil(log_2(S^{leaf-P} + 1)) <= D_opt^{leaf-P}(k, g) <= ceil(log_2(S^{leaf-P} + 1)) + 14 across all signatures while retaining target-pruning and b(b - 1)/b(b - 1) singleton cross buckets in C1/C2 regimes (b >= 3 or b = 2, h >= 1; while b = 2, h = 0 retains (2, 2) per Lem. 4.6). Accompanied by a 44-page manuscript, standalone core-only Lean 4 formalization (leanprover/lean4:v4.35.0, zero mathlib, OddFlatCircuitComplexity: 11 submodules + root = 12 .lean files, 38,178 lines, 0 compiler warnings; 6,447 total package declarations / 4,942 theorems, 1,466 non-internal declarations / 678 theorems, 887 curated public declarations / 481 theorems strictly within [propext, Quot.sound], zero Classical.choice, zero sorryAx, zero set_option, 73 mapped theorems, 36 supporting invariants, 5,643 reachable package declarations with 0 reachable partial, 6/6 negative-control mutants), and deterministic pure-stdlib Python verification (schema 2.0, data/circuit_complexity_verification.json). Dual-licensed: Apache-2.0 for code, Lean proofs, tests, and JSON data (LICENSE); CC BY 4.0 for manuscript and prose (LICENSE-text).",
+  "license": "apache-2.0",
+  "notes": "Dual-licensed: Python verification code, release gate, pytest suite, standalone Lean 4 formalization, and frozen JSON data (src/, tests/, lean/, data/) are licensed under Apache-2.0 (LICENSE); the companion manuscript and expository documentation (paper/, README.md) are licensed under CC BY 4.0 (LICENSE-text). All principal theorems, lemmas, constructions, and negative results (all-neutral b = 0 impossibility, Lemmas I1-I6 incl. strict pruning size drop, Theorem I [Thm. 3.1], Lemmas J1-J3, Lemmas A-B, Theorems C-E [Thms. 4.7-4.9], Constructions C1-C2, Maximal Negative Result N1 [Prop. 4.15], complete exact Theorem J [Thm. 4.1], Theorem K [Thm. 5.1], Construction C3 & Theorem F [Thm. 5.3], Theorem G & automatic target-pruning Cor. 5.5 [Thm. 5.4], Theorem H [+3/+5/+8 & C_opt >= 1, Thm. 6.3], and parallel leaf-P log-depth [+14 & singleton cross buckets, Cons. 6.4 & Thm. 6.5]) are machine-checked in standalone core-only Lean 4 v4.35.0 (OddFlatCircuitComplexity, 11 submodules + root = 12 .lean files, 38,178 lines, 0 compiler warnings; core carrier/cell/DAG definitions adapted with formerly private compilation helpers made public from Release 28 Secondary.lean; 6,447 total package declarations / 4,942 theorems, 1,466 non-internal declarations / 678 theorems, 887 curated public declarations / 481 theorems; constructive axiom ceiling [propext, Quot.sound], 0 Classical.choice, 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 unsafe/opaque/custom axiom/extern/implemented_by, 5,643 reachable package declarations via getUsedConstantsAsSet with 0 reachable partial [38 non-reachable compiler-generated partial helpers], 0 source set_option; 73 mapped headline theorems [all_mapped_are_theorems: true, l05_module_kind_verified: true] and 36 supporting invariants in lean/axioms_summary.json; 6/6 elaboration-failing negative-control mutants). Finite pure-stdlib checks in src/verify_circuit_complexity.py (schema 2.0, data/circuit_complexity_verification.json, 72,035 B) cover: Theorem I (23 exhaustive R_k^n cases = 12,193 evaluations + 24 structured state cases = 1,028,627 evaluations across b = 1..5, h = 0..3, k in {b, b+1} incl. b=1,c_0=2,h=1,k=3); Theorem J & Constructions C1/C2 (IsLeafP strictly asserted: 24 exhaustive R_k^n cases = 19,298 evaluations + 28 structured state cases = 1,029,131 evaluations across b = 1..5, h = 0..3, k in {b, b+1} incl. b=1,c_0=2,h=1,k=3 + 18 naive-split counterexamples); Maximal Negative Result N1 (21 target-pruned cross-bucket audits: 3 on C2 for b = 2, h = 1..3 showing 2/2 single-join buckets, and 18 on C1 for b = 3..8, h = 0..1 showing b(b - 1)/b(b - 1) single-join buckets); b = 0 (60 DAGs = 120 evaluations); K2 {bot, top} elimination (60 DAGs = 3,500 M_1^n evaluations); Theorem F / C3 boundary-safe EOnly + IsLeafP (8 cases = 1,998 exhaustive evaluations, 11/12/14 at m = 2/3/4); Theorem G (1,200 bad words = 13,488 elementary reductions, dynamic max = 1 + J <= (b + 1)^2 - 2 on all 21 C1/C2 circuits); Theorem H unrestricted parallel depth (16 cases = 12,986 exhaustive + 210,782 structured evaluations, max overheads 1 <= 3 at b=1, 2 <= 5 mixed/b=2, 3 <= 8 even); parallel leaf-P log-depth (16 cases = 12,986 exhaustive + 210,782 structured evaluations + 8 skewed asymptotic cases up to c_0=1000, b=40, max overhead 10 <= 14, all target-pruned, with all b(b-1) singleton buckets in C1/C2 regimes b >= 3 or b = 2, h >= 1 and exact (2, 2) multiplicities at b = 2, h = 0 per Lem. 4.6); exhaustive C_opt >= 1 check at b=c_0=h=1 (19,584 depth<=2 size<=3 candidates exhausted, 0 exact guards, 9 exhaustive evaluations on depth-3 witness); 264 R28-vs-Wave-I formula-grid configurations (0 gaps); and 20 executed paired benchmarks across all 5 variants (100/100 benchmark DAGs target-pruned, 228,166 evaluations/variant = 1,140,830 total benchmark evaluations; aggregate 59,470 exhaustive R_k^n + 2,479,322 structured state + 140 boundary bot^n checks, 0 failures). Companion PDF: paper/odd_flat_circuit_complexity_v1_0.pdf (44 pp., 626,043 B).",
+  "keywords": [
+    "dual-rail carrier",
+    "odd flat carriers",
+    "clone theory",
+    "circuit complexity",
+    "straight-line DAG",
+    "exact guards",
+    "leaf-only involution",
+    "parallel circuit depth",
+    "hyperoctahedral group",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25371940",
+      "relation": "continues",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25371939",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25265560",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179277",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179276",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22069704",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21887403",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21868044",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21866741",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21800031",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01187059",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1515/9781400882366",
+      "relation": "references",
+      "resource_type": "publication-book",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/mana.19700440120",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}

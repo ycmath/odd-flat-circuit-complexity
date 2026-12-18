@@ -1,0 +1,6 @@
+name = "oddflatcircuitcomplexity"
+version = "1.0.0"
+defaultTargets = ["OddFlatCircuitComplexity"]
+
+[[lean_lib]]
+name = "OddFlatCircuitComplexity"

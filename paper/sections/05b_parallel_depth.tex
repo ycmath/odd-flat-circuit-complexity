@@ -1,0 +1,134 @@
+\section{Simultaneous Optimal Size and Logarithmic Depth}\label{sec:depth}
+
+Define the \emph{binary-gate depth} $\mathrm{depth}(D) \in \NN$ of a straight-line DAG $D \in \Dag(n)$ recursively by setting $\mathrm{depth}(\mathrm{inp}(v, f)) := 0$, $\mathrm{depth}(g_j) := 1 + \max(\mathrm{depth}(\ell_j), \mathrm{depth}(r_j))$, $\mathrm{depth}(\mathrm{gate}(j', f)) := \mathrm{depth}(g_{j'})$, and $\mathrm{depth}(D) := \mathrm{depth}(\mathrm{out})$. As with circuit size, unary $P$ on wires contributes $0$ to binary-gate depth. For any $k \ge b \ge 1$ and $g \in \Cell(k, n)$, minimizing over $D \in \Dag(n)$, let
+\begin{align*}
+\Dopt(k, g) &\;:=\; \min\bigl\{\, \mathrm{depth}(D) : D \text{ exact guard for } g,\; S(D) = \SDAG(k, g) \,\bigr\}, \\
+\Doptp(k, g) &\;:=\; \min\bigl\{\, \mathrm{depth}(D) : D \text{ is a } \leafP \text{ exact guard for } g,\; S(D) = \SDAGp(k, g) \,\bigr\}
+\end{align*}
+denote the minimum binary-gate depths attainable simultaneously with the exact minimum unrestricted size $S = \SDAG(k, g)$ of Theorem~\ref{thm:I} and the exact minimum $\leafP$ size $S^{\leafP} = \SDAGp(k, g)$ of Theorem~\ref{thm:J}.
+
+Notice that when each block conjunction $Z_i$ is built as a balanced binary tree, the serial chain $T_0, T_1, \dots, T_{b-1}$ in Construction~\ref{con:I-mixed} satisfies the dependency recurrence $\mathrm{depth}(T_i) = 2 + \max(\lceil \log_2 c_i \rceil, \mathrm{depth}(T_{i-1}))$ and therefore incurs depth $\Omega(b)$ even when $m = b$. Removing serial dependencies via independent cross-join masks and Kraft weighted-meet balancing achieves optimal size at logarithmic depth $\lceil \log_2(S + 1) \rceil + O(1)$ across every signature in both models.
+
+\begin{lemma}[Reachable binary-DAG depth lower bound and Kraft weighted-meet balancing]\label{lem:H-kraft}
+Write $\ell(q) := \lceil \log_2 q \rceil$ for $q \ge 1$.
+\begin{enumerate}
+\item Every single-output binary DAG $D \in \Dag(n)$ in which all $S = S(D)$ gates are reachable from $\mathrm{out}$ satisfies $S \le 2^{\mathrm{depth}(D)} - 1$, and consequently $\mathrm{depth}(D) \ge \ell(S + 1)$.
+\item Given $q \ge 1$ available wires $w_1, \dots, w_q$ at binary-gate depths $d_1, \dots, d_q \in \NN$, their conjunction $\bigwedge_{r=1}^q w_r$ can be computed using exactly $q - 1$ binary meet gates at binary-gate depth at most
+\begin{equation}\label{eq:kraft-meet}
+\ell\!\left(\sum_{r=1}^{q} 2^{d_r}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), we prove by induction on $d = \mathrm{depth}(D)$ that at most $2^d - 1$ distinct gates are reachable from $\mathrm{out}$. When $d = 0$, $\mathrm{out}$ is an input wire and $0 = 2^0 - 1$ gates are reachable. When $d \ge 1$, $\mathrm{out}$ references a gate whose two child sub-DAGs each have depth at most $d - 1$ and hence at most $2^{d-1} - 1$ reachable gates each, giving at most $1 + 2(2^{d-1} - 1) = 2^d - 1$ reachable gates in total. Thus $S + 1 \le 2^d$, i.e., $d \ge \ell(S + 1)$.
+
+For~(ii), sort the inputs in non-increasing order $d_1 \ge d_2 \ge \dots \ge d_q$ and set $L := \ell\bigl(\sum_{r=1}^q 2^{d_r}\bigr)$, so $\sum_{r=1}^q 2^{d_r} \le 2^L$. Assign each wire $w_r$ the consecutive dyadic interval $[s_r, s_r + 2^{d_r}) \subseteq [0, 2^L)$ where $s_r := \sum_{t=1}^{r-1} 2^{d_t}$. Because $d_1 \ge \dots \ge d_q$, every partial sum $s_r$ is a multiple of $2^{d_r}$, so each interval $[s_r, s_r + 2^{d_r})$ corresponds to a distinct node at height $d_r$ in the complete binary tree of height $L$ on $[0, 2^L)$. Retain all ancestors of these $q$ assigned nodes, delete empty subtrees, and contract every unary vertex (whose other child subtree is empty). The resulting binary tree has $q$ leaves (the wires $w_1, \dots, w_q$), hence exactly $q - 1$ internal binary meet gates, and bottom-up induction shows that every retained node at tree height $h \le L$ evaluates at binary-gate depth at most $h$. In particular the root evaluates at depth at most $L$.
+\end{proof}
+
+\begin{construction}[Parallel size-optimal mixed circuit]\label{con:H-par}
+Let $k \ge b \ge 2$ and either $h \ge 1$ or $(b = 2 \text{ and } h = 0)$, and put $x := u_0$. Compute each block conjunction $Z_i$ ($0 \le i < b$) as a balanced binary tree of $c_i - 1$ meet gates (depth $\ell(c_i)$) and, when $h \ge 1$, compute the neutral detector $E$ from~\eqref{eq:neut-detector} as a balanced binary tree on the $h + 1$ literals $(x_{v_0}, \dots, x_{v_{h-1}}, P x_{v_0})$ using $h$ meet gates (depth $\ell(h + 1)$). Define $b - 1$ independent masks
+\[
+B_1 \;:=\; \begin{cases}
+E \vee x, & h \ge 1, \\
+x \vee P x, & h = 0,
+\end{cases}
+\qquad
+B_i \;:=\; x \vee u_{i-1} \qquad (2 \le i \le b - 1),
+\]
+and compute in parallel for all $1 \le i \le b - 1$,
+\[
+A_i \;:=\; Z_i \wedge B_i, \qquad T_i \;:=\; A_i \vee P A_i.
+\]
+Let $\mathcal{C}$ denote the set of $L := b(b - 1) - (b - 2) = b^2 - 2b + 2$ signed cross joins obtained from the full collection $\{(u_p \vee u_q), (u_p \vee P u_q) : 0 \le p < q < b\}$ by omitting the $b - 2$ same-sign joins $x \vee u_j$ ($1 \le j \le b - 2$) already computed as $B_{j+1}$. Combine the $L + b$ factors $\{P Z_0\} \cup \{T_1, \dots, T_{b-1}\} \cup \mathcal{C}$ into $W$ via Kraft weighted-meet balancing (Lemma~\ref{lem:H-kraft}(ii)), and output
+\[
+G \;:=\; W \vee P W.
+\]
+The total binary-gate count is
+\[
+(m - b) + h + (b - 1) + 2(b - 1) + L + (L + b - 1) + 1 \;=\; 2b^2 + n - b + 1,
+\]
+matching Theorem~\ref{thm:I} identically.
+\end{construction}
+
+\begin{proof}[Verification of Construction~\ref{con:H-par}]
+If block $0$ is inconsistent ($Z_0 = \bot$), then $P Z_0 = \bot$ and $W = G = \bot$. If block $i \ge 1$ is inconsistent ($Z_i = \bot$), then $A_i = T_i = \bot$ and $W = G = \bot$. Assume henceforth that every block is consistent ($Z_i = u_i$).
+
+On $g$, every mask $B_i$, block test $T_i$, and cross test in $\mathcal{C}$ evaluates to $\top$, so $W = P x$ and $G = \top$. On disjoint support ($u_i = e$ for all $i$), $E \in \{e, \bot\}$ gives $B_1 = E \vee e = e$ (when $h \ge 1$) or $e \vee e = e$ (when $h = 0$), and every downstream factor evaluates to $e$ (regardless of $E$), yielding $W = e$ and $G = e$. Consider any remaining required bottom word $x^{\mathrm{in}} \in R_k^n$.
+\begin{itemize}
+\item \emph{Missing block $0$ ($x = e$) with some occupied block.} Let $i \in \{1, \dots, b - 1\}$ be the least index with $u_i \ne e$. If $i = 1$, then $B_1 = e$, and if $i \ge 2$, then $u_{i-1} = e$ gives $B_i = e \vee e = e$. In both cases $A_i = u_i \wedge e = \bot$, so $T_i = \bot$ and $W = G = \bot$.
+\item \emph{Occupied block $0$ ($x \ne e$) with some missing block $u_i = e$ ($i \ge 1$).} Here $A_i = e \wedge B_i \in \{e, \bot\}$ and $T_i \in \{e, \bot\}$, so $W \le P x \wedge T_i = \bot$ and $G = \bot$.
+\item \emph{All blocks occupied in distinct orbits, $h \ge 1$, and $E = \bot$.} Here $B_1 = \bot \vee x = x$, so $A_1 = u_1 \wedge x = \bot$ (as $u_1 \ne x$), giving $T_1 = \bot$ and $G = \bot$.
+\item \emph{All blocks occupied with a merge ($x \ne e$).} Suppose for contradiction that $G \ne \bot$, which requires $W = P x$ (every factor of $W$ lies in $\{P x, \top\}$). Every opposite-sign cross test $x \vee P u_j$ ($1 \le j \le b - 1$) belongs to $\mathcal{C}$, so if $u_j = P x$ then $x \vee P u_j = x$, giving $W \le P x \wedge x = \bot$, impossible. If a same-sign merge $u_j = x$ occurs with $1 \le j \le b - 2$, then $B_{j+1} = x$, so $A_{j+1} = u_{j+1} \wedge x$ can be nonzero only if $u_{j+1} = x$. Iterating this implication reaches $u_{b-1} = x$, where the retained same-sign cross test $x \vee u_{b-1} \in \mathcal{C}$ evaluates to $x$, giving $W \le P x \wedge x = \bot$, impossible. Finally, if a merge occurs solely outside block $0$, its retained cross factor in $\mathcal{C}$ evaluates to some non-fixed atom $c$, requiring $c = P x$ and hence a merge involving block $0$, already excluded. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Simultaneous optimal size and logarithmic depth, unrestricted]\label{thm:H}
+For every ambient rank $k \ge b \ge 1$, every arity $n \ge 1$, and every cell $g \in \Cell(k, n)$ with $S := \SDAG(k, g)$, every size-optimal exact guard DAG $D$ for $g$ satisfies $\mathrm{depth}(D) \ge \lceil \log_2(S + 1) \rceil$, and
+\begin{equation}\label{eq:thm-H}
+\lceil \log_2(S + 1) \rceil \;\le\; \Dopt(k, g) \;\le\; \lceil \log_2(S + 1) \rceil + 8.
+\end{equation}
+In particular, $\Dopt(k, g) \le \lceil \log_2(S + 1) \rceil + 3$ when $b = 1$, and $\Dopt(k, g) \le \lceil \log_2(S + 1) \rceil + 5$ when $(b \ge 2, h \ge 1)$ or $(b = 2, h = 0)$. Moreover, when $b = 1$, $c_0 = 1$, and $h = 1$ ($S = 3$), every size-$3$ exact guard DAG satisfies $\mathrm{depth}(D) \ge 3 = \lceil \log_2(S + 1) \rceil + 1$, so the uniform optimal-size additive depth overhead satisfies $C_{\mathrm{opt}} \ge 1$.
+\end{theorem}
+
+\begin{proof}
+Every size-optimal exact guard DAG is automatically target-pruned (as shown in Corollary~\ref{cor:G-univ}) and hence has zero unreachable gates, so Lemma~\ref{lem:H-kraft}(i) yields $\mathrm{depth}(D) \ge \ell(S + 1)$ unconditionally. Note that $2^{\ell(q)} \le 2q$ for every integer $q \ge 1$.
+\begin{itemize}
+\item \emph{Case $b = 1$.} Using balanced trees for $Z_0$ (depth $\ell(c_0)$) and $E$ (depth $\ell(h + 1)$) inside Construction~\ref{con:I-b1} yields depth $\ell(c_0) + 1 \le \ell(S + 1) + 1$ when $h = 0$ ($S = c_0$), depth $\ell(h + 1) + 2 \le \ell(S + 1) + 2$ when $h \ge 1$ and $c_0 = 1$ ($S = h + 2$), and depth $2 + \max(\ell(c_0), \ell(h + 1) + 1) \le \ell(S + 1) + 3$ when $h \ge 1$ and $c_0 \ge 2$ ($S = c_0 + h + 2$).
+\item \emph{Case $(b \ge 2, h \ge 1)$ or $(b = 2, h = 0)$.} In Construction~\ref{con:H-par}, $2^{\mathrm{depth}(P Z_0)} \le 2c_0 \le 8c_0$. For $T_1$, $\mathrm{depth}(B_1) \le \ell(h + 1) + 1$, so $2^{\mathrm{depth}(B_1)} \le 4(h + 1)$ and $2^{\mathrm{depth}(T_1)} = 4 \max(2^{\ell(c_1)}, 2^{\mathrm{depth}(B_1)}) \le 8c_1 + 16(h + 1)$. For $2 \le i \le b - 1$, $\mathrm{depth}(B_i) = 1$, so $2^{\mathrm{depth}(T_i)} \le 4 \max(2c_i, 2) = 8c_i$. Each of the $L = b^2 - 2b + 2$ factors in $\mathcal{C}$ has depth $1$ and weight $2$. Summing all factor weights of $W$ gives
+\[
+\sum_{f \in W} 2^{\mathrm{depth}(f)} \;\le\; 8m + 16(h + 1) + 2L \;\le\; 16(2b^2 + m + h - b + 2) \;=\; 16(S + 1),
+\]
+since $16(S + 1) - (8m + 16h + 16 + 2b^2 - 4b + 4) = 30b^2 + 8m - 12b + 12 > 0$ for all $b \ge 2$. By Lemma~\ref{lem:H-kraft}(ii), $\mathrm{depth}(W) \le \ell(16(S + 1)) = \ell(S + 1) + 4$, and $G = W \vee P W$ achieves $\mathrm{depth}(G) \le \ell(S + 1) + 5$.
+\item \emph{Case $b \ge 3$, $h = 0$.} In Construction~\ref{con:I-even}, build each $Z_i$ as a balanced tree (depth $\ell(c_i)$, weight $\le 2c_i$) and combine all $b + \frac{b(b - 3)}{2}$ factors of $V$ via Lemma~\ref{lem:H-kraft}(ii). Each $F_i$ has depth $2 + \max(\ell(c_i), 1)$ and weight $\le 8c_i$. Each $S_i = P Z_{i+1} \wedge F_i$ has weight $\le 2(2c_{i+1} + 8c_i) = 16c_i + 4c_{i+1}$. Each $H_i = P S_{i-1} \vee S_i$ has weight $\le 2\max(16c_{i-1} + 4c_i,\, 16c_i + 4c_{i+1}) \le 32c_{i-1} + 32c_i + 8c_{i+1}$. Summing cyclically over $i \in \ZZ_b$ gives $\sum_{i \in \ZZ_b} 2^{\mathrm{depth}(H_i)} \le 72m$. Each of the $\frac{b(b - 3)}{2}$ nonadjacent factors $C_{p, r}$ has depth $3$ and weight $8$, contributing $4b(b - 3)$. Hence the total factor weight of $V$ is at most
+\[
+72m + 4b(b - 3) \;\le\; 128(2b^2 + m - b + 1) \;=\; 128(S + 1).
+\]
+By Lemma~\ref{lem:H-kraft}(ii), $\mathrm{depth}(V) \le \ell(128(S + 1)) = \ell(S + 1) + 7$, and $G = V \wedge P V$ achieves $\mathrm{depth}(G) \le \ell(S + 1) + 8$.
+\item \emph{Lower bound $C_{\mathrm{opt}} \ge 1$.} When $b = 1$, $c_0 = 1$, and $h = 1$, Theorem~\ref{thm:I} gives $S = 3$ and $\ell(S + 1) = 2$. Suppose for contradiction that a size-$3$ exact guard DAG $D$ has $\mathrm{depth}(D) \le 2$. Because $D$ is size-optimal, all $3$ gates are reachable from $\mathrm{out}$, so $\mathrm{depth}(D) = 2$ and $\mathrm{out}$ references a root gate whose two children are the other two distinct gates (both at depth $1$). Thus $D$ is a binary tree in which every internal gate has fan-out $1$. Pushing every internal $P$-wire down to the input leaves via the lattice automorphism identities $P(u \wedge w) = P u \wedge P w$ and $P(u \vee w) = P u \vee P w$ leaves the binary-gate count equal to $3$ and yields a size-$3$ $\leafP$ exact guard for $g$, contradicting $\SDAGp(k, g) = n + 2 = 4$ (Theorem~\ref{thm:J}). Hence $\mathrm{depth}(D) \ge 3 = \ell(S + 1) + 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+The same weighted-balancing technique extends to the $\leafP$ model by routing deep block conjunctions out of quadratically many cross factors inside Construction~\ref{con:C1}.
+
+\begin{construction}[Parallelized size-optimal $\leafP$ circuit for $b \ge 3$]\label{con:H-leafp}
+Let $k \ge b \ge 3$ and $h \ge 0$, and put $s := b - 1 \ge 2$ and $x := u_0$. Modify Construction~\ref{con:C1} as follows.
+\begin{enumerate}
+\item Build every block conjunction $Z_i, N_i$, the split conjunctions $L, R$ (when $h = 0$ and $m > b$), and the neutral detector $E$ (when $h \ge 1$) as balanced binary trees of meet gates.
+\item Retain $Q$, $U$, $V_1$, $F_1$, $V_2$, $F_2$, and the exceptional pair factor $V_2 \vee V_1$ identically from Construction~\ref{con:C1}.
+\item For each $3 \le i \le s$, replace the two cross masks inside $V_i$ by leaf-level joins, setting
+\[
+V_i \;:=\; \bigl(N_i \wedge (P u_0 \vee u_{i-1})\bigr) \wedge (P u_0 \vee P u_{i-1}), \qquad F_i \;:=\; Z_i \vee V_i.
+\]
+\item For every pair $1 \le i < j \le s$, replace the ordinary pair factors $N_j \vee Z_i$ and $N_j \vee N_i$ by the leaf-level joins $P u_j \vee u_i$ and $P u_j \vee P u_i$, retaining the single replacement $P u_2 \vee P u_1 \mapsto V_2 \vee V_1$.
+\item Combine the $s^2$ factors $\{F_1, \dots, F_s\}$ and all $s(s - 1)$ pair factors into $M$ via Kraft weighted-meet balancing (Lemma~\ref{lem:H-kraft}(ii)), and output $G := (R \wedge M) \vee (Q \wedge M)$.
+\end{enumerate}
+Every substitution preserves the gate count, so $S(D) = B_0(b, m) + h + 2 - [\,h = 0 \wedge m > b\,] = \SDAGp(k, g)$.
+\end{construction}
+
+\begin{proof}[Verification of Construction~\ref{con:H-leafp}]
+Every unary $P$ acts solely on input literals, so the DAG is $\leafP$. At $x^*$, every gate is reachable from $G$, no gate targets $\bot$, and every join combines two distinct carrier atoms with exactly $1$ surviving join in each of the $b(b - 1)$ signed cross buckets, so the DAG is target-pruned.
+
+If any block $i \ge 1$ is inconsistent ($Z_i = N_i = \bot$), then $V_i = F_i = \bot$, hence $M = \bot$ and $G = \bot$. If block $0$ is inconsistent without splitting ($R = Z_0 = N_0 = \bot$), then $Q = \bot$ and both final arms vanish. In the split case ($h = 0, m > b$), block-$0$ inconsistency ($N_0 = \bot, L \wedge R = \bot$) passes through the unchanged subcircuit $(Q, U, V_1, V_2, V_2 \vee V_1)$ identically as in Construction~\ref{con:C1}, giving $M \le V_2 \vee V_1 \le L$, $R \wedge M \le R \wedge L = \bot$, and $G = \bot$. Whenever every block is consistent ($Z_i = u_i, N_i = P u_i$ for all $i$), every replaced mask and pair factor agrees pointwise with Construction~\ref{con:C1}, so all remaining cases follow identically from Construction~\ref{con:C1}.
+\end{proof}
+
+\begin{theorem}[Simultaneous optimal size and logarithmic depth, $\leafP$]\label{thm:H-leafp}
+For every ambient rank $k \ge b \ge 1$, every arity $n \ge 1$, and every cell $g \in \Cell(k, n)$ with $S^{\leafP} := \SDAGp(k, g)$, every size-optimal $\leafP$ exact guard DAG $D$ for $g$ satisfies $\mathrm{depth}(D) \ge \lceil \log_2(S^{\leafP} + 1) \rceil$, and
+\begin{equation}\label{eq:thm-H-leafp}
+\lceil \log_2(S^{\leafP} + 1) \rceil \;\le\; \Doptp(k, g) \;\le\; \lceil \log_2(S^{\leafP} + 1) \rceil + 14.
+\end{equation}
+Moreover, for every $b \ge 3$, Construction~\ref{con:H-leafp} attains~\eqref{eq:thm-H-leafp} with a target-pruned $\leafP$ witness whose $b(b - 1)$ signed cross buckets all have exact surviving size $1$.
+\end{theorem}
+
+\begin{proof}
+Automatic target-pruning of every size-optimal $\leafP$ exact guard DAG (Corollary~\ref{cor:G-univ}) and Lemma~\ref{lem:H-kraft}(i) give the universal lower bound $\mathrm{depth}(D) \ge \ell(S^{\leafP} + 1)$. Put $L_0 := \ell(S^{\leafP} + 1)$, so $S^{\leafP} + 1 \le 2^{L_0}$. Since $S^{\leafP} \ge \max(c_0, \dots, c_{b-1}, h + 1)$, every balanced block conjunction $Z_i, N_i$, split conjunction $L, R$, and balanced neutral detector $E$ has depth at most $L_0$.
+\begin{itemize}
+\item \emph{Case $b = 1$.} Balanced trees for $Z_0, NZ_0, E$ inside Construction~\ref{con:J-b1} yield depth at most $L_0 + 1$ ($h = 0$), $L_0 + 2$ ($h \ge 1, c_0 = 1$), and $L_0 + 3$ ($h \ge 1, c_0 \ge 2$).
+\item \emph{Case $b = 2$.} At $h = 0$, balanced $L, R, N, Y, NY$ feeding the fixed $13$-gate core of Construction~\ref{con:J1} (using a balanced $5$-way conjunction for $G$) yield depth at most $L_0 + 8 \le L_0 + 14$. At $h \ge 1$, balanced $Z_0, N_0, Z_1, N_1, E$ feeding the fixed $11$-gate core of Construction~\ref{con:C2} (where $Q = N_0 \wedge (C_+ \wedge C_-)$ has depth at most $L_0 + 3$, followed by six gate levels $H, V, T, M, \{A, A'\}, G$) yield depth at most $L_0 + 9 \le L_0 + 14$.
+\item \emph{Case $b \ge 3$.} In Construction~\ref{con:H-leafp}, $\mathrm{depth}(Q) \le L_0 + 3$, $\mathrm{depth}(U) \le L_0 + 4$, $\mathrm{depth}(V_1) \le L_0 + 5$, $\mathrm{depth}(F_1) \le L_0 + 6$, $\mathrm{depth}(V_2) \le L_0 + 8$, $\mathrm{depth}(F_2) \le L_0 + 9$, and $\mathrm{depth}(V_2 \vee V_1) \le L_0 + 9$. The three exceptional factors $F_1, F_2, V_2 \vee V_1$ therefore have total depth weight at most $(64 + 512 + 512) \cdot 2^{L_0} = 1088 \cdot 2^{L_0}$. For every $3 \le i \le s$, the left-associated $V_i$ has depth $2 + \max(\ell(c_i), 1)$ and $F_i$ has depth $3 + \max(\ell(c_i), 1)$, giving weight $2^{\mathrm{depth}(F_i)} = 8 \max(2^{\ell(c_i)}, 2) \le 16 c_i$ (as $2^{\ell(c_i)} \le 2c_i$) and total weight $\sum_{i=3}^s 2^{\mathrm{depth}(F_i)} \le 16 m \le 16 \cdot 2^{L_0}$. Each of the $s(s - 1) - 1 < b^2$ ordinary pair factors has depth $1$ and weight $2$, contributing at most $2b^2 < S^{\leafP} + 1 \le 2^{L_0}$. Summing all factor weights of $M$ yields
+\[
+\sum_{f \in M} 2^{\mathrm{depth}(f)} \;\le\; (1088 + 16 + 1) \cdot 2^{L_0} \;=\; 1105 \cdot 2^{L_0} \;<\; 2^{L_0 + 11}.
+\]
+By Lemma~\ref{lem:H-kraft}(ii), $\mathrm{depth}(M) \le L_0 + 11$, and the final two levels $G = (R \wedge M) \vee (Q \wedge M)$ achieve $\mathrm{depth}(G) \le L_0 + 13 < L_0 + 14$. \qedhere
+\end{itemize}
+\end{proof}

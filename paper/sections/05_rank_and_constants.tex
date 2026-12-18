@@ -1,0 +1,168 @@
+\section{Constant Augmentation and Automatic Rank Lifting}\label{sec:rank-const}
+
+For any subset $\mathcal{C} \subseteq \{\bot, \top, e\}$, a \emph{$\mathcal{C}$-augmented DAG} extends Definition~\ref{def:dag} by allowing any wire reference (in $\ell_j$, $r_j$, or $\mathrm{out}$) to point to a constant $c \in \mathcal{C}$ at zero binary-gate cost. A $\mathcal{C}$-augmented DAG is $\leafP$ if every gate reference $\mathrm{gate}(j', f)$ has $f = 0$ (since $P$ fixes $\bot$, $\top$, and $e$, wire sign on constants is irrelevant), and is \emph{$e$-only} if no wire reference points to $\bot$ or $\top$. Its minimum binary-gate count for exact guards of $g \in \Cell(k, n)$ over $M_k$ is denoted $S_{\mathrm{DAG}}^{\mathcal{C}}(k, g)$ (unrestricted) and $S_{\mathrm{DAG}}^{\leafP, \mathcal{C}}(k, g)$ ($\leafP$).
+
+\subsection{Constant Elimination and Exact Constant-\texorpdfstring{$e$}{e} Classification}\label{subsec:const-aug}
+
+\begin{theorem}[Unrestricted $e$-invariance and $\{\bot, \top\}$ elimination]\label{thm:K}
+Let $k \ge b \ge 1$, $n \ge 1$, and $g \in \Cell(k, n)$ have block sizes $c_0, \dots, c_{b-1} \ge 1$ summing to $m$ and $h = n - m \ge 0$ neutral coordinates.
+\begin{enumerate}
+\item \emph{($\{\bot, \top\}$ elimination.)} Adjoining zero-cost constant wires $\bot$ and $\top$ yields zero binary-gate reduction in either model,
+\begin{gather*}
+\SDAGbt(k, g) \;=\; \SDAG(k, g), \qquad \SDAGpbt(k, g) \;=\; \SDAGp(k, g), \\
+\SDAGpe(k, g) \;=\; \SDAGpeOnly(k, g).
+\end{gather*}
+\item \emph{(Unrestricted $e$-invariance.)} Adjoining all three constant wires $\{\bot, \top, e\}$ gives zero binary-gate reduction for unrestricted DAGs across all signatures,
+\[
+\SDAGe(k, g) \;=\; \SDAG(k, g).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $D$ be a $\mathcal{C}$-augmented exact guard DAG of size $S$ for $g$ over $M_k$ with $\mathcal{C} \subseteq \{\bot, \top, e\}$. Process gates in topological order, simplifying any gate that receives a constant $\bot$ or $\top$ wire using the lattice identities
+\[
+\bot \vee u = u, \qquad \top \vee u = \top, \qquad \top \wedge u = u, \qquad \bot \wedge u = \bot,
+\]
+together with $P(\bot) = \bot$ and $P(\top) = \top$. Whenever a gate simplifies to a wire $u$ or a constant $\bot$ or $\top$, redirect all references to that gate accordingly (composing sign bits on wires, which preserves $\leafP$ because every gate reference in a $\leafP$ DAG carries sign $0$ and $P$ fixes $\bot, \top$). Each elimination strictly decreases the number of gates without altering the function computed on $M_k^n$. After eliminating all reachable $\{\bot, \top\}$ wires, the output cannot be a constant because $D(x^*) = \top$ and $D(e^n) = e \ne \top$. Removing unreachable gates leaves an exact guard DAG $D'$ of size $S(D') \le S(D)$ containing no $\bot$ or $\top$ wires (hence constant-free if $e \notin \mathcal{C}$, or $e$-only if $e \in \mathcal{C}$), preserving $\leafP$ if $D$ is $\leafP$.
+
+For~(ii), let $D$ be a $\{\bot, \top, e\}$-augmented exact guard DAG of size $S$ for $g$ over $M_k$. Apply part~(i) first to obtain an $e$-only DAG, then apply the target-pruning pass of Lemma~\ref{lem:I1} (noting $v^*(e) = e \in R_k$). Every surviving join between two $e$-target wires is bypassed since $v^*(u \vee w) = e = v^*(u)$, so constant-$e$ wires enter only neutral $\Maa$ gates, neutral $\Mta$ gates, or surviving neutral joins. Let $D'$ be the resulting pruned DAG of size $S(D') \le S$.
+
+We check each lower-bound ingredient on $D'$ (noting that the same pinned-graph extension applies when $D'$ is $\leafP$, as used in Theorems~\ref{thm:C}, \ref{thm:E}, and~\ref{thm:F}).
+\begin{itemize}
+\item Lemma~\ref{lem:I2} holds verbatim because constant-$e$ wires evaluate to the atom $e \ne \top$ at $x^*$, so $\mathrm{out}$ still references a target-$\top$ gate and $S(D') = 2J - 1 + A + \Ftop$.
+\item Lemma~\ref{lem:I5} holds verbatim because every block-merging map $\varphi_{i, j, \mathrm{flip}}$ fixes $e$.
+\item Lemma~\ref{lem:I3} (and Lemmas~\ref{lem:J1} and~\ref{lem:A} when $D'$ is $\leafP$) holds verbatim whenever $b \ge 2$ or $(b = 1 \text{ and } c_0 \ge 2)$. At each singleton-active word $w^{(j)}$, restrict the induction to the topological prefix strictly before the first surviving join leaving $\upE e$. Throughout that prefix, every target-$\top$ gate evaluates in $\upE e$, so every neutral-target atomic wire (including constant-$e$ wires and any $\Maa$ or $\Mta$ gates fed by them) evaluates to $e$ (since $e \wedge e = \top \wedge e = e$). Consequently a neutral join cannot be the first surviving join leaving $\upE e$. Moreover, flipping the sign of $U \subseteq C_i$ fixes $e$.
+\item For Lemma~\ref{lem:I4} when $h \ge 1$, modify the neutral signed graph to $G_B^e$ on vertex set $B \sqcup \{v_e\}$, assigning signed representative $(v_e, 0)$ to every constant-$e$ wire (since $P(e) = e$, wire flips preserve $(v_e, 0)$). Any connected component of $G_B^e$ containing the pinned vertex $v_e$ along with $s \ge 0$ vertices from $B$ has $s + 1$ vertices and therefore at least $s$ edges. Letting $r \ge 0$ denote the number of \emph{unpinned} tree components (tree components of $G_B^e$ disjoint from $\{v_e\}$), summing edges over all components still gives $\mu_B \ge h - r$. Every unpinned tree component $K \subseteq B$ omits $v_e$, so the test words $x^{(K, \alpha)}$ of Lemma~\ref{lem:I4} keep constant-$e$ wires equal to $e$ and force $E_{\mathrm{join}} \ge 2br$. When $r = 0$, $\mu_B \ge h$ and $E_{\mathrm{join}} \ge 1$ (if $E_{\mathrm{join}} = 0$, no coordinate of $B$ can influence the output), giving $\mu_B + 2 E_{\mathrm{join}} \ge h + 2$ identically.
+\end{itemize}
+
+From these four bounds, we deduce $\SDAGe(k, g) = \SDAG(k, g)$ across every regime. For $b \ge 2$ and $h \ge 1$, the unconditional gate decomposition~\eqref{eq:I5-base} gives $S(D') \ge 2b^2 + n - b + 1 = \SDAG(k, g)$. For $b \ge 2$ and $h = 0$, the unconditional decomposition~\eqref{eq:I5-base} gives
+\[
+S(D') \;=\; 2J_{\mathrm{cross}} + \sum_{i=0}^{b-1} (\mu_i + 2d_i) + \mu_B + 2 E_{\mathrm{join}} - 1 + \Ftop.
+\]
+If $E_{\mathrm{join}} = 0$, then no constant-$e$ wire can reach any target-$\top$ gate (nor influence any non-neutral atomic wire), so by reachability $D'$ contains no constant-$e$ wires at all, and Lemma~\ref{lem:I6}(i)--(ii) apply verbatim to give $S(D') \ge \SDAG(k, g)$. If $E_{\mathrm{join}} \ge 1$, then $2 E_{\mathrm{join}} \ge 2$ directly gives $S(D') \ge 2b(b - 1) + (n + b) + 2 - 1 = 2b^2 + n - b + 1$, which equals $n + 7 = \SDAG(k, g)$ when $b = 2$ and exceeds $2b^2 + n - b = \SDAG(k, g)$ when $b \ge 3$. For $b = 1$ and $h = 0$, $J \ge 1$ gives $S(D') \ge 1 = n$ when $c_0 = 1$, and Lemma~\ref{lem:I3} gives $S(D') \ge (c_0 + 1) - 1 = n$ when $c_0 \ge 2$. For $b = 1$ and $h \ge 1$, when $c_0 \ge 2$ Lemmas~\ref{lem:I3} and~\ref{lem:I4} (with $G_B^e$) give $S(D') \ge (c_0 + 1) + (h + 2) - 1 = n + 2$. When $c_0 = 1$, Lemma~\ref{lem:I4} (with $G_B^e$) gives $S(D') \ge h + 1 = n$, and equality forces $\Ftop = 0$, $d_0 = 0$, $\mu_B = h$, $E_{\mathrm{join}} = 1$, and $J = 1$, making the output a single neutral join $E_{\mathrm{arm}} \vee u_0'$ ($u_0' \in \{u_0, P u_0\}$), which fails to evaluate to $\bot$ at $(u_0 = a_0, x|_B = a_0^h)$ as in Lemma~\ref{lem:I6}(iii).
+\end{proof}
+
+In contrast to unrestricted DAGs, adjoining constant $e$ in the $\leafP$ model strictly reduces circuit size by exactly $2$ gates across the entire two-block no-neutral regime $(b = 2, h = 0)$ and nowhere else.
+
+\begin{construction}[Boundary-safe $e$-only $\leafP$ circuit C3 for $b = 2$, $h = 0$]\label{con:C3}
+Let $k \ge 2$, $b = 2$, and $h = 0$ ($n = m \ge 2$). Relabeling blocks if necessary (Remark~\ref{rem:coord-norm}), assume $c_0 \ge c_1$. Compute $X := Z_0$ ($c_0 - 1$ gates), $Y := Z_1$ ($c_1 - 1$ gates), and $N := NZ_1$ ($c_1 - 1$ gates). When $m \ge 3$ (so $c_0 \ge 2$), partition $C_0 = C_L \sqcup C_R$ into two nonempty subsets and split the \emph{negative} conjunction of block $0$ into $L := \bigwedge_{j \in C_L} P y_j$ and $R := \bigwedge_{j \in C_R} P y_j$ ($c_0 - 2$ gates total, omitting the connecting meet $L \wedge R$, so total preprocessing is $2m - 5$ gates). When $m = 2$, set $X = u_0$, $L = R = P u_0$, $Y = u_1$, and $N = P u_1$ ($0$ preprocessing gates). Compute the following $11$ $e$-only $\leafP$ gates,
+\begin{align*}
+C &\;:=\; X \vee N, & A &\;:=\; L \wedge C, & U &\;:=\; X \vee A, & B &\;:=\; Y \wedge U, \\
+V &\;:=\; B \vee N, & S &\;:=\; X \wedge V, & T &\;:=\; S \vee B, & D &\;:=\; R \wedge T, \\
+H &\;:=\; D \vee e, & W &\;:=\; S \vee D, & G &\;:=\; H \wedge W.
+\end{align*}
+The total binary-gate count is $11$ when $m = 2$ and $(2m - 5) + 11 = 2m + 6$ when $m \ge 3$, i.e., $2m + 6 + [\,m = 2\,]$.
+\end{construction}
+
+\begin{proof}[Verification of Construction~\ref{con:C3}]
+Unary $P$ acts only on input literals, and the sole constant wire is $e$ in gate $H$, so the DAG is $e$-only and $\leafP$. At the bottom boundary $\bot^m$, $X = L = R = Y = N = \bot$ gives $S = D = W = \bot$ and hence $G(\bot^m) = \bot$.
+
+If block $1$ is inconsistent ($Y = N = \bot$), then $B = V = S = T = D = W = \bot$ and $G = \bot$. If block $0$ is inconsistent ($X = \bot$ and $L \wedge R = \bot$), then $S = \bot$, $A \le L$, $U = A \le L$, $B = Y \wedge U \le L$, $T = B \le L$, and $D = R \wedge T \le R \wedge L = \bot$, giving $W = \bot$ and $G = \bot$.
+
+Assume henceforth that both blocks are consistent ($X = x := u_0$, $L = R = P x$, $Y = y := u_1$, $N = P y$).
+\begin{itemize}
+\item \emph{Target ($x, y$ in distinct non-fixed orbits).} $C = \top$, $A = P x$, $U = \top$, $B = y$, $V = \top$, $S = x$, $T = \top$, $D = P x$, $H = \top$, $W = \top$, and $G = \top$.
+\item \emph{Disjoint support ($x = y = e$).} Every gate evaluates to $e$, giving $G = e$.
+\item \emph{Missing block $1$ ($x \ne e$, $y = e$).} $C = \top$, $A = P x$, $U = \top$, $B = e$, $V = e$, $S = x \wedge e = \bot$, $T = e$, $D = P x \wedge e = \bot$, and $W = \bot$, giving $G = \bot$.
+\item \emph{Missing block $0$ ($x = e$, $y \ne e$).} $C = \top$, $A = e$, $U = e$, $B = y \wedge e = \bot$, $V = P y$, $S = e \wedge P y = \bot$, $T = \bot$, $D = \bot$, and $W = \bot$, giving $G = \bot$.
+\item \emph{Same-sign merge ($y = x \in \Anf$).} $C = \top$, $A = P x$, $U = \top$, $B = x$, $V = \top$, $S = x$, $T = x$, $D = P x \wedge x = \bot$, $H = e$, $W = x$, and $G = e \wedge x = \bot$.
+\item \emph{Opposite-sign merge ($y = P x \in \Anf$).} $C = x$, $A = P x \wedge x = \bot$, $U = x$, $B = P x \wedge x = \bot$, $V = x$, $S = x$, $T = x$, $D = P x \wedge x = \bot$, $H = e$, $W = x$, and $G = e \wedge x = \bot$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Complete exact constant-$e$ classification for $\leafP$ DAGs]\label{thm:F}
+For every ambient rank $k \ge b \ge 1$, every arity $n \ge 1$, and every cell $g \in \Cell(k, n)$,
+\begin{equation}\label{eq:thm-F}
+\SDAGpe(k, g) \;=\; \SDAGpeOnly(k, g) \;=\; \begin{cases}
+2m + 6 + [\,m = 2\,], & b = 2,\; h = 0, \\
+\SDAGp(k, g), & \text{otherwise.}
+\end{cases}
+\end{equation}
+In particular, constant $e$ reduces $\leafP$ circuit size by exactly $2$ gates throughout $(b = 2, h = 0)$ (attaining $11 < 13$ at $m = 2$ and $2m + 6 < 2m + 8$ for $m \ge 3$ via the boundary-safe $e$-only Construction~\ref{con:C3}), and gives zero reduction on every other signature.
+\end{theorem}
+
+\begin{proof}
+Equality $\SDAGpe(k, g) = \SDAGpeOnly(k, g)$ is Theorem~\ref{thm:K}(i). Let $D'$ be a target-pruned $e$-only $\leafP$ exact guard DAG for $g$.
+\begin{itemize}
+\item \emph{Case $b = 1$.} For $h = 0$, $J \ge 1$ ($c_0 = 1$) and Lemma~\ref{lem:J1} ($c_0 \ge 2$, valid with constant $e$ by the prefix induction in Theorem~\ref{thm:K}) give $S(D') \ge 2c_0 - 1 = 2n - 1$. For $h \ge 1$, the upward-filter proof of Lemma~\ref{lem:J2} extends verbatim to the pinned neutral graph $G_B^e$: on $(x^*|_{C_0}, a_0^h)$, constant-$e$ wires satisfy $e \vee a_0 = \top \in \upE a_0$, so $E^+, E^- \ge 1$ and $E_{\mathrm{join}} \ge 2$. When $r = 1$ and $E_{\mathrm{join}} = 2$, the unique unpinned tree component $K \subseteq B$ omits $v_e$, so both neutral joins draw from $K$, and the same three-invariant $\upE a_0$ induction of Lemma~\ref{lem:J2} (with neutral wire invariant on $K$) yields a contradiction. Thus $\mu_B + 2 E_{\mathrm{join}} \ge h + 4$, giving $\SDAGpeOnly(k, g) = \SDAGp(k, g)$.
+\item \emph{Case $b \ge 2$, $h \ge 1$.} Theorems~\ref{thm:C} and~\ref{thm:E} already apply to $e$-only $\leafP$ DAGs, matching Constructions~\ref{con:C2} and~\ref{con:C1}, so $\SDAGpeOnly(k, g) = \SDAGp(k, g)$.
+\item \emph{Case $b \ge 3$, $h = 0$.} If $E_{\mathrm{join}} = 0$, no constant-$e$ wire reaches $\mathrm{out}$, so Theorem~\ref{thm:D} applies verbatim. If $E_{\mathrm{join}} \ge 1$, the unconditional excess identity~\eqref{eq:excess-identity} gives $S(D') \ge B_0 - 1 + 2 = B_0 + 1$, which already matches $\SDAGp(k, g)$ when $m > b$. When $m = b$, suppose $S(D') = B_0 + 1$. Then~\eqref{eq:excess-identity} and Lemma~\ref{lem:A} force $\delta_i = 0$ ($d_i = 1$ for all $i$), $p = 0$, $\mu_B = 0$, $E_{\mathrm{join}} = 1$, and $\Ftop = 0$. Let block $r$ partner with the unique neutral join $U$. Every join except $U$ and block $r$'s internal join is isolated by Lemma~\ref{lem:B}(a)--(b), so Lemma~\ref{lem:B}(i)--(ii) (with $\Ftop = 0$) force $U$ and block $r$'s internal join to occupy the last two join positions. Evaluating at $\varepsilon_r(x^*)$ leaves every earlier join at $\top$ and evaluates both final joins to $e \vee e = e$, yielding $o(\varepsilon_r(x^*)) = e \ne \bot$, a contradiction. Hence $S(D') \ge B_0 + 2 = \SDAGp(k, g)$.
+\item \emph{Case $b = 2$, $h = 0$.} Construction~\ref{con:C3} establishes $\SDAGpeOnly(k, g) \le 2m + 6 + [\,m = 2\,]$. For the lower bound, if $E_{\mathrm{join}} = 0$, then no constant-$e$ wire reaches $\mathrm{out}$ and Lemma~\ref{lem:J3} gives $S(D') \ge 2m + 8 + [\,m = 2\,]$. Assume $E_{\mathrm{join}} \ge 1$. Since $B_0(2, m) = 2m + 4$,~\eqref{eq:excess-identity} gives
+\[
+S(D') \;=\; 2m + 3 + \sum_{i=0}^{1} \delta_i + 2p + \mu_B + 2 E_{\mathrm{join}} + \Ftop \;\ge\; 2m + 5.
+\]
+Equality $S(D') = 2m + 5$ forces $E_{\mathrm{join}} = 1$, $p = 0$, $\delta_0 = \delta_1 = 0$ (hence $d_0 = d_1 = 1$), and $\Ftop = 0$. Because Steps~1 and~2 of Theorem~\ref{thm:E} use solely block-merge and block-erase tests (never altering neutral coordinates), they apply verbatim to this $h = 0$ $e$-only configuration and exclude it, proving $S(D') \ge 2m + 6$. When $m = 2$ ($c_0 = c_1 = 1$), Lemma~\ref{lem:A} gives $\delta_i \ge 2(d_i - 1)$, so any circuit with $S(D') \le 2m + 6 = 10$ satisfies $\sum_i \delta_i + 2p + \mu_B + 2(E_{\mathrm{join}} - 1) + \Ftop \le 1$, which still forces $E_{\mathrm{join}} = 1$, $p = 0$, $d_0 = d_1 = 1$ (since $d_i \ge 2$ would give $\delta_i \ge 2$), and $\Ftop \le 1$, again excluded verbatim by Steps~1 and~2 of Theorem~\ref{thm:E}. Hence $S(D') \ge 11$ when $m = 2$. \qedhere
+\end{itemize}
+\end{proof}
+
+Table~\ref{tab:constants} summarizes the exact effect of zero-cost constant wires across both circuit models.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact effect of zero-cost constant wire augmentation across straight-line circuit models for exact guards on odd flat carriers ($k \ge b \ge 1$, Theorems~\ref{thm:K} and~\ref{thm:F}).}\label{tab:constants}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Circuit model & Constants $\mathcal{C}$ & Regime & Exact relation to constant-free size \\
+\midrule
+Unrestricted ($\SDAG$) & $\{\bot, \top\}$ & All $b \ge 1, h \ge 0$ & $\SDAGbt(k, g) = \SDAG(k, g)$ (zero reduction) \\
+Unrestricted ($\SDAG$) & $\{\bot, \top, e\}$ & All $b \ge 1, h \ge 0$ & $\SDAGe(k, g) = \SDAG(k, g)$ (zero reduction) \\
+Leaf-only-$P$ ($\SDAGp$) & $\{\bot, \top\}$ & All $b \ge 1, h \ge 0$ & $\SDAGpbt(k, g) = \SDAGp(k, g)$ (zero reduction) \\
+Leaf-only-$P$ ($\SDAGp$) & $\{e\}$ or $\{\bot, \top, e\}$ & $b = 2, h = 0$ & $\SDAGpeOnly(k, g) = 2m + 6 + [\,m = 2\,]$ (saves $2$ gates) \\
+Leaf-only-$P$ ($\SDAGp$) & $\{e\}$ or $\{\bot, \top, e\}$ & All other $(b, h)$ & $\SDAGpeOnly(k, g) = \SDAGp(k, g)$ (zero reduction) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ambient-Rank Independence and Automatic Rank Lifting}\label{subsec:rank-lift}
+
+Because the exact formulas of Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:K}, and~\ref{thm:F} are independent of $k \ge b$, all four complexity measures $\SDAG(k, g)$, $\SDAGp(k, g)$, $\SDAGe(k, g)$, and $\SDAGpe(k, g)$ are unconditionally independent of ambient rank $k \ge b$ for every cell $g \in \Cell(k, n)$. Even stronger, a direct counting argument shows that any individual low-join pruned circuit automatically lifts from minimal rank $b$ to every higher rank $k \ge b$.
+
+\begin{theorem}[Automatic rank lifting below a join threshold]\label{thm:G}
+Let $b \ge 2$, $n \ge b$, and let $D$ be a target-pruned DAG (unrestricted or $\leafP$, with or without constant-$e$ wires) having at most
+\begin{equation}\label{eq:thm-G}
+J \;\le\; (b + 1)^2 - 2
+\end{equation}
+surviving join gates. If $D$ is an exact guard DAG for $g \in \Cell(b, n)$ over $M_b$, then the same DAG $D$ is an exact guard DAG for the embedded cell $g \in \Cell(k, n)$ over $M_k$ for every ambient rank $k \ge b$.
+\end{theorem}
+
+\begin{proof}
+We prove that $D(x)$ matches~\eqref{eq:exact-guard} for every $x \in R_k^n$ by induction on the number $r \ge 0$ of distinct non-fixed orbits occurring among the coordinates of $x$. When $r \le b$, a hyperoctahedral automorphism $\sigma \in W_k$ maps the $r$ occupied orbits of $x$ into $M_b \subseteq M_k$, so $W_k$-equivariance of constant-free (and $e$-only) DAGs reduces $D(x)$ to the rank-$b$ exactness of $D$.
+
+Suppose now that $r \ge b + 1$ and the claim holds for all atom words occupying fewer than $r$ orbits. Because $r > b$, $x$ does not belong to $g$. Consider the family $\Psi(x)$ of $r^2$ \emph{elementary orbit reductions} on the $r$ occupied orbits of $x$: $r$ single-orbit erasures (sending one occupied orbit to $e$ and fixing all others) and $2\binom{r}{2} = r(r - 1)$ signed orbit mergers (merging one occupied orbit into another with sign flip $0$ or $1$). Every $\psi \in \Psi(x)$ maps $x$ to a word $\psi(x) \in R_k^n$ occupying exactly $r - 1$ orbits, is monotone on $(M_k, \le)$, commutes with $P$, fixes $\bot$, $\top$, and $e$, and satisfies $\psi(u \wedge w) \le \psi(u) \wedge \psi(w)$ for all $u, w \in M_k$. For joins, the inequality $\psi(u \vee w) \le \psi(u) \vee \psi(w)$ holds for all $u, w \in M_k$ except when $u$ and $w$ are two distinct atoms in $R_k$ identified by $\psi$.
+
+Fix $x$, and evaluate every wire of $D$ at $x$. At each of the $J$ join gates of $D$, its two evaluated input values $(u, w)$ determine at most one elementary reduction $\psi \in \Psi(x)$ collapsing $\{u, w\}$ (an opposite pair $\{c, P c\}$ in one orbit is collapsed solely by erasing that orbit, two atoms in distinct orbits are collapsed solely by one signed merger, and $\{e, c\}$ is collapsed solely by erasing $c$'s orbit). Therefore at most $J$ reductions in $\Psi(x)$ can violate the inductive inequality
+\begin{equation}\label{eq:rank-lift-mono}
+\psi(D(x)) \;\le\; D(\psi(x)).
+\end{equation}
+
+If $x$ has disjoint support from $g$, then every $\psi \in \Psi(x)$ preserves disjoint support, so $D(\psi(x)) = e$ by the induction hypothesis. Meanwhile, on disjoint support, topological induction on the target-pruned DAG $D$ shows that every support-target atomic wire evaluates to $e$ and every target-$\top$ gate evaluates in $\upE e$ (every neutral join has a support-target arm equal to $e$, giving $e_{\mathrm{arm}} \vee e \in \upE e$, and every internal or cross join evaluates to $e \vee e = e$), so $D(x) \in \{e, \top\}$. Because $r^2 - J \ge (b + 1)^2 - ((b + 1)^2 - 2) = 2 \ge 1$, some $\psi \in \Psi(x)$ satisfies~\eqref{eq:rank-lift-mono}. If $D(x) = \top$, then $\top = \psi(\top) \le D(\psi(x)) = e$, a contradiction. Hence $D(x) = e$.
+
+If $x$ is a required bottom word, we claim that at most one reduction $\psi \in \Psi(x)$ maps $x$ to a non-bottom word (either disjoint-support or in $g$).
+\begin{itemize}
+\item If $\psi(x)$ has disjoint support, then $\psi$ must erase every orbit appearing on the support of $x$. Since $\psi$ erases at most one orbit and $x$ is not already disjoint-support, the support of $x$ occupies a single orbit $o_0$, uniquely forcing $\psi$ to be the erasure of $o_0$. In this situation no elementary reduction $\psi'$ can map $x$ into $g$, because $x$ has only one orbit on its support whereas $g$ occupies $b \ge 2$ support orbits.
+\item If $\psi(x) \in g$, then $r = b + 1$ is forced. If some neutral coordinate $v \in B$ has $x_v \ne e$, then $\psi$ must be the unique erasure of the sole orbit appearing on $B$. If $x|_B = e^h$, then all $b + 1$ orbits appear on the support of $x$, so $\psi$ must be the unique signed merger uniting the single split occupied block of $g$ with the relative sign matching $x^*$.
+\end{itemize}
+Thus at most one reduction in $\Psi(x)$ maps $x$ out of the required bottom class. Because
+\[
+r^2 - J - 1 \;\ge\; (b + 1)^2 - \bigl((b + 1)^2 - 2\bigr) - 1 \;=\; 1,
+\]
+there exists $\psi \in \Psi(x)$ satisfying both~\eqref{eq:rank-lift-mono} and $D(\psi(x)) = \bot$ (by induction). Since $\psi(z) = \bot$ implies $z = \bot$,~\eqref{eq:rank-lift-mono} forces $D(x) = \bot$, completing the induction.
+\end{proof}
+
+\begin{corollary}[Rank universality of size-optimal $\leafP$ circuits]\label{cor:G-univ}
+For every cell $g$ with $(b = 2, h \ge 1)$ or $(b \ge 3, h \ge 0)$, every size-optimal $\leafP$ exact guard DAG $D$ for $g$ at minimal rank $b$ is target-pruned, satisfies $J(D) \le (b + 1)^2 - 2$, and is therefore an exact guard DAG for $g$ at every ambient rank $k \ge b$.
+\end{corollary}
+
+\begin{proof}
+Whenever a DAG $D$ is not target-pruned, Lemma~\ref{lem:I1} either bypasses at least one join gate failing Lemma~\ref{lem:I1}(iv) or deletes at least one gate unreachable from $\mathrm{out}$, yielding a target-pruned DAG $D'$ of strictly smaller size $S(D') < S(D)$ (preserving $\leafP$). Because the exact lower bounds of Theorems~\ref{thm:I} and~\ref{thm:J} apply to $D'$, every size-optimal exact guard DAG (unrestricted or $\leafP$) is automatically target-pruned. Writing $J = b(b - 1) + p + \sum_{i=0}^{b-1} d_i + E_{\mathrm{join}} = b^2 + p + \sum_{i=0}^{b-1} (d_i - 1) + E_{\mathrm{join}}$ and applying $\sum_i (d_i - 1) \le \sum_i \delta_i$ (Lemma~\ref{lem:A}) inside~\eqref{eq:excess-identity}:
+\begin{itemize}
+\item For $b = 2$ and $h \ge 1$, $S(D) = D_0 + 2$ forces $\sum_i \delta_i + 2p + (\mu_B + 2 E_{\mathrm{join}} - (h + 2)) + \Ftop = 2$ (no tree components in $G_B$, since $r \ge 1$ costs at least $h + 7$), giving $p + \sum_i (d_i - 1) + (E_{\mathrm{join}} - 1) \le 2$ and hence $J \le 4 + 1 + 2 = 7 = (2 + 1)^2 - 2$.
+\item For $b \ge 3$ and $h \ge 1$, $S(D) = D_0 + 1$ forces $p = 0$, $E_{\mathrm{join}} = 1$, and $\sum_i (d_i - 1) \le 1$, giving $J \le b^2 + 2 \le (b + 1)^2 - 2$.
+\item For $b \ge 3$ and $h = 0$, $S(D) \le D_0 + 3$ forces $E_{\mathrm{join}} = 0$ and $p + \sum_i (d_i - 1) \le 3$, giving $J \le b^2 + 3 \le (b + 1)^2 - 2$ (since $b \ge 3$ implies $2b - 1 \ge 5 > 3$).
+\end{itemize}
+Theorem~\ref{thm:G} therefore lifts $D$ to every ambient rank $k \ge b$.
+\end{proof}

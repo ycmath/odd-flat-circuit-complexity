@@ -1,0 +1,60 @@
+\section{Introduction}\label{sec:intro}
+
+Finite clones and their term-complexity hierarchies form a classical theme in universal algebra, from Post's classification of two-valued clones~\cite{Post1941} and Rosenberg's completeness criterion~\cite{Rosenberg1970} to Baker--Pixley interpolation for near-unanimity algebras~\cite{BakerPixley1975}. Within the Dual-Rail Carrier Program, odd flat carriers $(M_k, \wedge, \vee, P)$ ($k \ge 1$) arise as finite height-two flat lattices equipped with one fixed atom $e$ and an involutive lattice automorphism $P$ acting freely on the $2k$ remaining atoms~\cite{Yang2026R03,Yang2026R06}. Their constant-free clones support exact normal-form assembly, selector enumeration, and hyperoctahedral orbit decomposition across all strata~\cite{Yang2026R07,Yang2026R13,Yang2026R14,Yang2026R20,Yang2026R24}.
+
+The elementary building blocks of constant-free normal forms on $M_k$ are \emph{exact guards} for signed orbit cells $g \in \Cell(k, n)$ ($n \ge 1$). Each cell $g$ is an orbit of the hyperoctahedral automorphism group $W_k$ on $R_k^n \setminus \{e^n\}$, parameterized by $b \ge 1$ occupied orbit blocks of sizes $c_0, \dots, c_{b-1} \ge 1$ (summing to $m = \sum_{i=0}^{b-1} c_i$) and $h = n - m \ge 0$ neutral coordinates. An exact guard for $g$ evaluates to $\top$ on $g$, to $e$ on every tuple in $R_k^n$ whose $m$ support coordinates all equal $e$, and to $\bot$ on all other tuples in $R_k^n$.
+
+In the preceding study of raw-leaf formula complexity~\cite{Yang2026R28}, the minimum variable-leaf count of constant-free formulas implementing an exact guard was determined exactly for every cell and every ambient rank $k \ge b \ge 1$, together with uniform additive depth bounds and quadratic baseline bounds for straight-line circuits. Specifically, measuring circuit complexity by the number of binary gates ($\wedge$ or $\vee$) while keeping unary $P$ on wires free, the baseline theorem~\cite[Theorem~6.2(ii)]{Yang2026R28} established
+\begin{equation}\label{eq:r28-baseline}
+\max(n - 1, b^2) \;\le\; \SDAG(k, g) \;\le\; 3b^2 + n - 1, \qquad
+\SDAGp(k, g) \;\le\; 4b^2 + 2m + h - 2b - 1
+\end{equation}
+for all $b \ge 2$ (with $\max(n - 1, b^2) \le \SDAG(k, g) \le \SDAGp(k, g)$ and linear upper bounds for $b = 1$), leaving open the exact leading quadratic coefficient and every linear and additive term in both the unrestricted model $\SDAG(k, g)$ and the leaf-only-$P$ model $\SDAGp(k, g)$~\cite[Open Problem~7.1]{Yang2026R28}.
+
+This work determines the exact minimum binary-gate count across every cell signature and every ambient rank $k \ge b \ge 1$ in all four straight-line models (unrestricted and leaf-only-$P$, with or without zero-cost constant wires from $\{\bot, \top, e\}$), proves an automatic rank-lifting threshold for low-join pruned circuits with $b \ge 2$, and establishes simultaneous logarithmic depth for size-optimal circuits in both the unrestricted and leaf-only-$P$ models.
+
+\subsection{Summary of Main Results}\label{subsec:summary}
+
+Set
+\begin{equation}\label{eq:D0-def}
+B_0(b, m) \;:=\; 2b^2 + 2(m - b), \qquad
+D_0(b, m, h) \;:=\; B_0(b, m) + h - 1 + 2\,[h \ge 1],
+\end{equation}
+where $[P] \in \{0, 1\}$ is the Iverson indicator of predicate $P$. Thus $D_0(b, m, 0) = B_0(b, m) - 1$ and $D_0(b, m, h) = B_0(b, m) + h + 1$ for $h \ge 1$. Table~\ref{tab:overview} compares the baseline circuit bounds of~\cite{Yang2026R28} with the exact formulas established in Theorems~\ref{thm:I}, \ref{thm:J}, and~\ref{thm:F}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison between the baseline circuit bounds of~\cite{Yang2026R28} and the exact classifications of Theorems~\ref{thm:I}, \ref{thm:J}, and~\ref{thm:F} across all cell signatures $(b, (c_i), h)$ with $k \ge b \ge 1$, $m = \sum_{i=0}^{b-1} c_i$, $n = m + h$, and $B_0 = 2b^2 + 2(m - b)$ (formula-derived).}\label{tab:overview}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Regime & Baseline $\SDAG$~\cite{Yang2026R28} & Exact $\SDAG$ & Baseline $\SDAGp$~\cite{Yang2026R28} & Exact $\SDAGp$ & Exact $\SDAGpeOnly$ \\
+\midrule
+$b=1, h=0$ & $[\max(n-1,1),\, n]$ & $n$ & $[\max(n-1,1),\, 2n-1]$ & $2n - 1$ & $2n - 1$ \\
+$b=1, h\ge 1, c_0=1$ & $[n-1,\, n+1]$ & $n + 1$ & $[n-1,\, n+2]$ & $n + 2$ & $n + 2$ \\
+$b=1, h\ge 1, c_0\ge 2$ & $[n-1,\, n+3]$ & $n + 2$ & $[n-1,\, n+c_0+3]$ & $n + c_0 + 3$ & $n + c_0 + 3$ \\
+$b=2, h=0, m=2$ & $[4,\, 13]$ & $9$ & $[4,\, 15]$ & $13$ & $11$ \\
+$b=2, h=0, m\ge 3$ & $\stack{[\max(m-1,4),}{m+11]}$ & $m + 7$ & $\stack{[\max(m-1,4),}{2m+11]}$ & $2m + 8$ & $2m + 6$ \\
+\addlinespace[2pt]
+$b=2, h\ge 1$ & $\stack{[\max(n-1,4),}{n+11]}$ & $n + 7$ & $\stack{[\max(n-1,4),}{2m+h+11]}$ & $2m + h + 7$ & $2m + h + 7$ \\
+\addlinespace[2pt]
+$b\ge 3, h=0$ & $\stack{[\max(n-1,b^2),}{3b^2+n-1]}$ & $2b^2 + n - b$ & $\stack{[\max(n-1,b^2),}{4b^2+2m-2b-1]}$ & $B_0 + 2 - [m > b]$ & $B_0 + 2 - [m > b]$ \\
+\addlinespace[2pt]
+$b\ge 3, h\ge 1$ & $\stack{[\max(n-1,b^2),}{3b^2+n-1]}$ & $2b^2 + n - b + 1$ & $\stack{[\max(n-1,b^2),}{4b^2+2m+h-2b-1]}$ & $B_0 + h + 2$ & $B_0 + h + 2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Five main results establish this complete classification.
+
+First, Theorem~\ref{thm:I} determines $\SDAG(k, g)$ exactly for all $k \ge b \ge 1$ and all cells $g \in \Cell(k, n)$, reducing the quadratic coefficient from $3b^2$ in~\eqref{eq:r28-baseline} to the exact value $2b^2$ and closing every linear and additive term. The lower bound combines constructive target-pruning for DAGs (Lemma~\ref{lem:I1}), an exact accounting identity $S(D') = 2J - 1 + A + \Ftop$ tying total binary gates to surviving joins $J$, atom-meet gates $A$, and excess top-gate fan-out $\Ftop$ (Lemma~\ref{lem:I2}), spanning-forest and sign-flip connectivity bounds on each occupied block whenever $b \ge 2$ or $(b = 1 \text{ and } c_0 \ge 2)$ (Lemma~\ref{lem:I3}), a signed-graph tree-component bound on the neutral coordinates (Lemma~\ref{lem:I4}), the $b(b - 1)$ signed cross-bucket bound (Lemma~\ref{lem:I5}), and two topological extremal-join sharpenings at $h = 0$ (Lemma~\ref{lem:I6}). Four circuit families match every regime identically (Constructions~\ref{con:I-b1}--\ref{con:I-even}).
+
+Second, Theorem~\ref{thm:J} determines $\SDAGp(k, g)$ completely across every signature and rank $k \ge b \ge 1$, leaving zero open size windows. Separating positive and negative atom-meet graphs on each occupied block sharpens the per-block contribution to $\mu_i + 2d_i \ge 2c_i$ whenever $b \ge 2$ or $(b = 1 \text{ and } c_0 \ge 2)$ (Lemma~\ref{lem:J1}), while joint signed connectivity strengthens this to $\mu_i + d_i \ge 2c_i - 1$ (Lemma~\ref{lem:A}). An obstruction on the last two joins of any pruned $\leafP$ DAG (Lemma~\ref{lem:B}) rules out isolated joins at the final position and, when $\Ftop = 0$, at the penultimate position, yielding the exact lower bounds $D_0 + 1 = B_0 + h + 2$ for $(b \ge 3, h \ge 1)$ (Theorem~\ref{thm:C}), $D_0 + 3 - [m > b] = B_0 + 2 - [m > b]$ for $(b \ge 3, h = 0)$ (Theorem~\ref{thm:D}), and $2m + h + 7$ for $(b = 2, h \ge 1)$ (Theorem~\ref{thm:E}), alongside exact $b = 1$ and $(b = 2, h = 0)$ bounds (Lemmas~\ref{lem:J2} and~\ref{lem:J3}). Two new $\leafP$ circuits match every multi-block bound: Construction~\ref{con:C1} for all $b \ge 3$ and Construction~\ref{con:C2} (an $11$-gate core achieving $12$ gates at $b = 2, h = 1, m = 2$) for $(b = 2, h \ge 1)$. Moreover, both constructions are target-pruned and use exactly $1$ surviving join in \emph{every} signed cross bucket, maximally refuting the heuristic that forbidding internal $P$ forces two joins per signed cross bucket (Proposition~\ref{prop:N1}).
+
+Third, Theorems~\ref{thm:K} and~\ref{thm:F} classify zero-cost constant wires from $\{\bot, \top, e\}$ across both models. Adjoining $\{\bot, \top\}$ gives zero binary-gate reduction in either model, and adjoining all three constants $\{\bot, \top, e\}$ gives zero binary-gate reduction in the unrestricted model across all signatures. In the $\leafP$ model, adjoining $e$ (or $\{\bot, \top, e\}$) yields exact complexity $\SDAGpe(k, g) = \SDAGpeOnly(k, g) = 2m + 6 + [m = 2]$ throughout the two-block no-neutral regime $(b = 2, h = 0)$ (saving exactly $2$ gates via the boundary-safe Construction~\ref{con:C3}, including $11 < 13$ at $m = 2$), while giving zero reduction on every other signature.
+
+Fourth, Theorem~\ref{thm:G} proves an automatic rank-lifting threshold: for $b \ge 2$, any target-pruned DAG (ordinary or $\leafP$, with or without constant $e$) having at most $(b + 1)^2 - 2$ surviving joins that is an exact guard at rank $b$ lifts automatically to an exact guard at every ambient rank $k \ge b$. Consequently every rank-$b$ size-optimal $\leafP$ circuit in the regimes $(b = 2, h \ge 1)$ and $b \ge 3$ is itself rank-universal (Corollary~\ref{cor:G-univ}), complementing the unconditional rank independence of $\SDAG$, $\SDAGp$, $\SDAGe$, and $\SDAGpe$ across all signatures.
+
+Fifth, Theorems~\ref{thm:H} and~\ref{thm:H-leafp} resolve simultaneous size-depth attainability in both constant-free models. Replacing the serial chain of Construction~\ref{con:I-mixed} by independent masks that reuse $b - 2$ same-sign cross joins yields a parallel size-optimal mixed circuit (Construction~\ref{con:H-par}), and combining all factor conjunctions via Kraft weighted-meet balancing achieves exact Theorem~\ref{thm:I} size at binary-gate depth $\lceil \log_2(S + 1) \rceil \le \Dopt(k, g) \le \lceil \log_2(S + 1) \rceil + 8$ uniformly across all signatures (with additive constant at most $3$ when $b = 1$, at most $5$ when $h \ge 1$ or $b = 2$, and at least $1$ at $b = c_0 = h = 1$). In the $\leafP$ model, parallelizing Construction~\ref{con:C1} by routing deep block conjunctions out of ordinary cross masks and applying Kraft balancing (Construction~\ref{con:H-leafp}) achieves exact Theorem~\ref{thm:J} size simultaneously with depth $\lceil \log_2(\SDAGp(k, g) + 1) \rceil \le \Doptp(k, g) \le \lceil \log_2(\SDAGp(k, g) + 1) \rceil + 14$ across every signature while preserving target-pruning and $b(b - 1)$ singleton signed cross buckets for all $b \ge 3$.

@@ -1,0 +1,162 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,textwidth=145mm,textheight=231mm,centering,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{inconsolata}
+\PassOptionsToPackage{nopatch=footnote}{microtype}
+\usepackage[final,expansion=alltext,protrusion=true]{microtype}
+\usepackage{booktabs,array,longtable,enumitem,caption,needspace,xcolor,placeins,fancyhdr}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[bookmarks=true]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do\_}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  bookmarksnumbered=true,
+  pdfdisplaydoctitle=true,
+  pdftitle={Exact Straight-Line Circuit Complexity of Guards on Odd Flat Carriers},
+  pdfauthor={Won Chul Yang},
+  pdfcreator={},
+  pdfproducer={},
+  pdfkeywords={odd flat carriers, clone theory, straight-line circuits, binary-gate DAGs, exact guards, leaf-only involution, constant augmentation, parallel depth}
+}
+\urlstyle{same}
+
+\linespread{1.05}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Exact Straight-Line Circuit Complexity of Guards on Odd Flat Carriers}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\AddToHook{cmd/section/before}{\Needspace{11\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/definition/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/construction/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/example/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/openproblem/before}{\Needspace{5\baselineskip}}
+
+\setlist[enumerate,1]{label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),font=\upshape,leftmargin=2.0em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=4pt,parsep=0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Anf}{A_{\mathrm{nf},k}}
+\newcommand{\Cell}{\mathrm{Cell}}
+\newcommand{\Dag}{\mathrm{Dag}}
+\newcommand{\SDAG}{S_{\mathrm{DAG}}}
+\newcommand{\SDAGp}{S_{\mathrm{DAG}}^{\mathrm{leaf}\text{-}P}}
+\newcommand{\SDAGbt}{S_{\mathrm{DAG}}^{\bot,\top}}
+\newcommand{\SDAGpbt}{S_{\mathrm{DAG}}^{\mathrm{leaf}\text{-}P,\bot,\top}}
+\newcommand{\SDAGe}{S_{\mathrm{DAG}}^{\bot,\top,e}}
+\newcommand{\SDAGpe}{S_{\mathrm{DAG}}^{\mathrm{leaf}\text{-}P,\bot,\top,e}}
+\newcommand{\SDAGpeOnly}{S_{\mathrm{DAG}}^{\mathrm{leaf}\text{-}P,e}}
+\newcommand{\Dopt}{D_{\mathrm{opt}}}
+\newcommand{\Doptp}{D_{\mathrm{opt}}^{\mathrm{leaf}\text{-}P}}
+\newcommand{\upE}{\mathord{\uparrow}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\outdeg}{\mathrm{outdeg}}
+\newcommand{\Ftop}{F_{\mathrm{top}}}
+\newcommand{\Mtt}{M_{tt}}
+\newcommand{\Mta}{M_{ta}}
+\newcommand{\Maa}{M_{aa}}
+\newcommand{\leafP}{\mathrm{leaf}\text{-}P}
+\newcommand{\stack}[2]{\begin{tabular}[t]{@{}l@{}}$#1$\\$#2$\end{tabular}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries Exact Straight-Line Circuit Complexity of Guards\\[3pt]
+on Odd Flat Carriers\par}
+\vspace{8pt}
+{\large Won Chul Yang\par}
+\vspace{3pt}
+{\small Independent Researcher \quad$\cdot$\quad \href{mailto:wcy0969@gmail.com}{wcy0969@gmail.com}\\[1pt]
+ORCID: \href{https://orcid.org/0009-0004-6447-2688}{0009-0004-6447-2688}\par}
+\vspace{5pt}
+{\small Dual-Rail Carrier Program, Companion Release 29 (v1.0.0) \quad$\cdot$\quad December 18, 2026\par}
+\end{center}
+\vspace{2pt}
+
+\begin{abstract}
+\noindent
+For every integer $k \ge 1$, the odd flat carrier $(M_k, \wedge, \vee, P)$ is the height-two flat lattice on $2k + 3$ elements equipped with a unique fixed atom $e$ and an involutive lattice automorphism $P$ pairing the $2k$ non-fixed atoms. A cell $g \in \Cell(k, n)$ of arity $n \ge 1$ is a hyperoctahedral orbit of words in $R_k^n \setminus \{e^n\}$, parameterized by $b \ge 1$ occupied orbit blocks of sizes $c_0, \dots, c_{b-1} \ge 1$ summing to $m$ and $h = n - m \ge 0$ neutral coordinates. An exact guard circuit for $g$ is a constant-free straight-line binary-gate directed acyclic graph over $\{\wedge, \vee, P\}$ evaluating to $\top$ on $g$, to $e$ on tuples whose $m$ support coordinates all equal $e$, and to $\bot$ on all other tuples in $R_k^n$. Measuring complexity by binary-gate count with unary $P$ on wires free, we determine the exact minimum across every cell and every ambient rank $k \ge b \ge 1$ in all four straight-line models: unrestricted ($\SDAG$), leaf-only-$P$ ($\SDAGp$), and both constant-augmented extensions over $\{\bot, \top, e\}$. For unrestricted circuits, $\SDAG(k, g)$ equals $n$ ($b = 1, h = 0$), $n + 1$ ($b = 1, h \ge 1, c_0 = 1$), $n + 2$ ($b = 1, h \ge 1, c_0 \ge 2$), $n + 7$ ($b = 2$), $2b^2 + n - b$ ($b \ge 3, h = 0$), and $2b^2 + n - b + 1$ ($b \ge 3, h \ge 1$). For leaf-only-$P$ circuits, writing $B_0 = 2b^2 + 2(m - b)$, $\SDAGp(k, g)$ equals $2n - 1$, $n + 2$, and $n + c_0 + 3$ across the three $b = 1$ regimes, $2m + 8 + [m = 2]$ for $(b = 2, h = 0)$, $2m + h + 7$ for $(b = 2, h \ge 1)$, $B_0 + 2 - [m > b]$ for $(b \ge 3, h = 0)$, and $B_0 + h + 2$ for $(b \ge 3, h \ge 1)$, with optimal circuits using exactly one surviving join in every signed cross bucket for all $b \ge 3$ and for $(b = 2, h \ge 1)$. Adjoining $\{\bot, \top, e\}$ leaves $\SDAG$ unchanged everywhere, whereas $\SDAGpe(k, g) = \SDAGpeOnly(k, g)$ drops by exactly $2$ gates throughout $(b = 2, h = 0)$ to $2m + 6 + [m = 2]$ (boundary-safe, $11$ gates at $m = 2$) and equals $\SDAGp(k, g)$ everywhere else. We also prove automatic rank lifting for every target-pruned circuit with $b \ge 2$ and at most $(b + 1)^2 - 2$ joins (making every rank-$b$ size-optimal leaf-only-$P$ circuit for $b \ge 3$ or $(b = 2, h \ge 1)$ automatically target-pruned and rank-universal, complementing unconditional rank independence across all $k \ge b \ge 1$), and construct size-optimal circuits of simultaneous logarithmic depth in both models: $\lceil \log_2(S + 1) \rceil \le \Dopt(k, g) \le \lceil \log_2(S + 1) \rceil + 8$ (with additive constant $C_{\mathrm{opt}} \ge 1$) for unrestricted guards and $\lceil \log_2(S^{\leafP} + 1) \rceil \le \Doptp(k, g) \le \lceil \log_2(S^{\leafP} + 1) \rceil + 14$ for leaf-only-$P$ guards.
+\end{abstract}
+
+\vspace{2pt}
+\noindent\hfil\rule{0.92\textwidth}{0.4pt}\par
+\vspace{2pt}
+{\small\setcounter{tocdepth}{1}\renewcommand{\addvspace}[1]{\vspace{0.15em}}\noindent{\normalsize\bfseries Contents}\par\vspace{2pt}\makeatletter\renewcommand{\@dotsep}{2.5}\@starttoc{toc}\makeatother}
+\vspace{2pt}
+\noindent\hfil\rule{0.92\textwidth}{0.4pt}\par
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_unrestricted_dags}
+\input{sections/04_leaf_p_dags}
+\input{sections/05_rank_and_constants}
+\input{sections/05b_parallel_depth}
+\input{sections/06_open_problems}
+
+\appendix
+\input{sections/07_appendix_artifacts}
+
+\bibliographystyle{plainurl}
+\bibliography{refs}
+
+\end{document}

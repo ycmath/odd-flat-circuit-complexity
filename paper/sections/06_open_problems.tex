@@ -1,0 +1,15 @@
+\section{Open Problems}\label{sec:open}
+
+Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:K}, \ref{thm:F}, \ref{thm:G}, \ref{thm:H}, and~\ref{thm:H-leafp} completely resolve exact binary-gate circuit complexity for exact guards across all four straight-line models ($\SDAG$, $\SDAGp$, $\SDAGe$, and $\SDAGpe$), establish unconditional ambient-rank independence together with automatic rank lifting below $(b + 1)^2 - 2$ joins for $b \ge 2$, and prove simultaneous logarithmic depth $\lceil \log_2(S + 1) \rceil + O(1)$ for size-optimal circuits in both constant-free models. Three natural problems remain open.
+
+\begin{openproblem}[Sharp optimal-size additive depth constants]\label{op:depth}
+Theorems~\ref{thm:H} and~\ref{thm:H-leafp} prove $\lceil \log_2(S + 1) \rceil \le \Dopt(k, g) \le \lceil \log_2(S + 1) \rceil + 8$ with worst-case overhead at least $1$ (at $b = c_0 = h = 1$) and at most $5$ when $h \ge 1$ or $b \le 2$, together with $\lceil \log_2(S^{\leafP} + 1) \rceil \le \Doptp(k, g) \le \lceil \log_2(S^{\leafP} + 1) \rceil + 14$ across all signatures. Determine the least absolute additive constants $C_{\mathrm{opt}} \in \{1, \dots, 8\}$ and $C_{\mathrm{opt}}^{\leafP} \in \{0, \dots, 14\}$ valid across all cell signatures.
+\end{openproblem}
+
+\begin{openproblem}[Straight-line circuit complexity of general constant-free clone functions]\label{op:general-clone}
+Exact guards isolate a single $W_k$-orbit in $R_k^n$ and serve as the basic components of constant-free normal forms on $(M_k, \wedge, \vee, P)$~\cite{Yang2026R20,Yang2026R24}. Determine the minimum binary-gate DAG size (in both unrestricted and $\leafP$ models) of general $W_k$-equivariant operations in the constant-free clone over $M_k$, including unions of multiple orbit cells and worst-case clone operations as a function of $n$ and $k$.
+\end{openproblem}
+
+\begin{openproblem}[Circuit complexity with positive unary-$P$ gate cost]\label{op:unary-cost}
+The straight-line models analyzed here treat unary $P$ on wires as free and count only binary meet and join gates. Determine the exact minimum total gate count when each invocation of the involution $P$ also incurs unit gate cost, including the trade-off between sharing internal $P$-gates and duplicating negated input literals.
+\end{openproblem}

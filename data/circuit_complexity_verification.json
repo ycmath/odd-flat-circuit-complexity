@@ -1,0 +1,3267 @@
+{
+  "schema_version": "2.0",
+  "release": "odd-flat-circuit-complexity",
+  "companion_release": 29,
+  "version": "1.0.0",
+  "status": "PASS",
+  "continues_release": {
+    "number": 28,
+    "repo": "ycmath/odd-flat-guard-complexity",
+    "version": "1.0.0",
+    "version_doi": "10.5281/zenodo.25371940",
+    "concept_doi": "10.5281/zenodo.25371939"
+  },
+  "headline_counts": {
+    "theorem_i_exhaustive_cases": 23,
+    "theorem_i_exhaustive_rn_evaluations": 12193,
+    "theorem_i_structured_cases": 24,
+    "theorem_i_structured_state_evaluations": 1028627,
+    "theorem_j_exhaustive_cases": 24,
+    "theorem_j_exhaustive_rn_evaluations": 19298,
+    "theorem_j_structured_cases": 28,
+    "theorem_j_structured_state_evaluations": 1029131,
+    "j2_direct_split_counterexample_choices": 18,
+    "negative_n1_bucket_audits": 21,
+    "b0_impossibility_dag_cases": 60,
+    "b0_impossibility_scalar_evaluations": 120,
+    "k2_constant_elim_dags": 60,
+    "k2_constant_elim_mk_evaluations": 3500,
+    "theorem_f_c3_cases": 8,
+    "theorem_f_c3_exhaustive_rn_evaluations": 1998,
+    "theorem_g_bad_words_checked": 1200,
+    "theorem_g_elementary_reductions_checked": 13488,
+    "theorem_h_parallel_cases": 16,
+    "theorem_h_exhaustive_rn_evaluations": 12986,
+    "theorem_h_structured_state_evaluations": 210782,
+    "theorem_h_leaf_p_parallel_cases": 16,
+    "theorem_h_leaf_p_asymptotic_cases": 8,
+    "theorem_h_leaf_p_exhaustive_rn_evaluations": 12986,
+    "theorem_h_leaf_p_structured_state_evaluations": 210782,
+    "theorem_h_leaf_p_max_overhead": 10,
+    "c_opt_ge_one_depth_le2_candidates_exhausted": 19584,
+    "formula_grid_configs_verified": 264,
+    "executed_dag_benchmark_count": 20,
+    "executed_dag_benchmark_variants_per_row": 5,
+    "executed_dag_benchmark_pruned_dags_audited": 100,
+    "executed_dag_benchmark_evaluations_per_variant": 228166,
+    "total_exhaustive_rn_evaluations": 59470,
+    "total_structured_state_evaluations": 2479322,
+    "total_boundary_bot_checks": 140
+  },
+  "theorem_i_unrestricted_dags": {
+    "finite_checks_passed": true,
+    "failures": 0,
+    "exhaustive_cases": 23,
+    "exhaustive_rn_evaluations": 12193,
+    "structured_cases": 24,
+    "structured_state_evaluations": 1028627,
+    "boundary_bot_checks": 47,
+    "cases": [
+      {
+        "regime": "b=1",
+        "blocks": [
+          1
+        ],
+        "h": 0,
+        "k": 1,
+        "size": 1,
+        "mode": "exhaustive_rn",
+        "evaluations": 3
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 1,
+        "mode": "exhaustive_rn",
+        "evaluations": 5
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          2
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 2,
+        "mode": "exhaustive_rn",
+        "evaluations": 25
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          3
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 3,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 3,
+        "mode": "exhaustive_rn",
+        "evaluations": 25
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          1
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 4,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          1
+        ],
+        "h": 3,
+        "k": 2,
+        "size": 5,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          2
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 5,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          2
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 6,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          3
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 6,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=1",
+        "blocks": [
+          2
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 5,
+        "mode": "exhaustive_rn",
+        "evaluations": 343
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 9,
+        "mode": "exhaustive_rn",
+        "evaluations": 25
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 9,
+        "mode": "exhaustive_rn",
+        "evaluations": 49
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 10,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 10,
+        "mode": "exhaustive_rn",
+        "evaluations": 343
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 11,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 10,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          1,
+          2
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 10,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          2,
+          2
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 11,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          3,
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 11,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 11,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          2,
+          2
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 12,
+        "mode": "exhaustive_rn",
+        "evaluations": 3125
+      },
+      {
+        "regime": "b=2",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 12,
+        "mode": "exhaustive_rn",
+        "evaluations": 3125
+      },
+      {
+        "regime": "b=3_even",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 18,
+        "mode": "structured_states",
+        "evaluations": 343
+      },
+      {
+        "regime": "b=3_even",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 18,
+        "mode": "structured_states",
+        "evaluations": 729
+      },
+      {
+        "regime": "b=3_even",
+        "blocks": [
+          2,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 19,
+        "mode": "structured_states",
+        "evaluations": 539
+      },
+      {
+        "regime": "b=3_even",
+        "blocks": [
+          1,
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 19,
+        "mode": "structured_states",
+        "evaluations": 539
+      },
+      {
+        "regime": "b=3_even",
+        "blocks": [
+          1,
+          1,
+          2
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 19,
+        "mode": "structured_states",
+        "evaluations": 539
+      },
+      {
+        "regime": "b=3_even",
+        "blocks": [
+          2,
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 20,
+        "mode": "structured_states",
+        "evaluations": 847
+      },
+      {
+        "regime": "b=3_mixed",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 20,
+        "mode": "structured_states",
+        "evaluations": 1029
+      },
+      {
+        "regime": "b=3_mixed",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 4,
+        "size": 20,
+        "mode": "structured_states",
+        "evaluations": 2187
+      },
+      {
+        "regime": "b=3_mixed",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 2,
+        "k": 3,
+        "size": 21,
+        "mode": "structured_states",
+        "evaluations": 2058
+      },
+      {
+        "regime": "b=3_mixed",
+        "blocks": [
+          2,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 21,
+        "mode": "structured_states",
+        "evaluations": 1617
+      },
+      {
+        "regime": "b=3_mixed",
+        "blocks": [
+          1,
+          2,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 21,
+        "mode": "structured_states",
+        "evaluations": 1617
+      },
+      {
+        "regime": "b=3_mixed",
+        "blocks": [
+          1,
+          1,
+          2
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 21,
+        "mode": "structured_states",
+        "evaluations": 1617
+      },
+      {
+        "regime": "b=4_even",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 32,
+        "mode": "structured_states",
+        "evaluations": 6561
+      },
+      {
+        "regime": "b=4_even",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 5,
+        "size": 32,
+        "mode": "structured_states",
+        "evaluations": 14641
+      },
+      {
+        "regime": "b=4_even",
+        "blocks": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 33,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "b=4_even",
+        "blocks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 33,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "b=4_even",
+        "blocks": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 33,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "b=4_even",
+        "blocks": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 33,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "b=4_mixed",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 4,
+        "size": 34,
+        "mode": "structured_states",
+        "evaluations": 19683
+      },
+      {
+        "regime": "b=4_mixed",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 5,
+        "size": 34,
+        "mode": "structured_states",
+        "evaluations": 43923
+      },
+      {
+        "regime": "b=4_mixed",
+        "blocks": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 4,
+        "size": 35,
+        "mode": "structured_states",
+        "evaluations": 28431
+      },
+      {
+        "regime": "b=5_even",
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 5,
+        "size": 50,
+        "mode": "structured_states",
+        "evaluations": 161051
+      },
+      {
+        "regime": "b=5_even",
+        "blocks": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 5,
+        "size": 51,
+        "mode": "structured_states",
+        "evaluations": 219615
+      },
+      {
+        "regime": "b=5_mixed",
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 5,
+        "size": 52,
+        "mode": "structured_states",
+        "evaluations": 483153
+      }
+    ]
+  },
+  "theorem_j_leaf_p_dags": {
+    "finite_checks_passed": true,
+    "all_constructions_is_leaf_p": true,
+    "failures": 0,
+    "exhaustive_cases": 24,
+    "exhaustive_rn_evaluations": 19298,
+    "structured_cases": 28,
+    "structured_state_evaluations": 1029131,
+    "boundary_bot_checks": 52,
+    "j2_direct_split_counterexample": {
+      "counterexample_verified": true,
+      "nonfixed_choices_checked": 18
+    },
+    "cases": [
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 1,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 5
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          2
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 3,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 25
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          3
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 5,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 4,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 25
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          1
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 5,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          1
+        ],
+        "h": 3,
+        "k": 2,
+        "size": 6,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          2
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 8,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          2
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 9,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          3
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 10,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "b=1_exact",
+        "blocks": [
+          2
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 8,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 343
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 13,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 25
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 13,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 49
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          1,
+          2
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          2,
+          2
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 16,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          3,
+          1
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 16,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          1,
+          3
+        ],
+        "h": 0,
+        "k": 2,
+        "size": 16,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "J1_b=2_h=0_exact",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 77
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 12,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 125
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 12,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 147
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 13,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          1,
+          1
+        ],
+        "h": 3,
+        "k": 2,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 3125
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          1,
+          2
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 625
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          2,
+          2
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 16,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 3125
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          3,
+          1
+        ],
+        "h": 1,
+        "k": 2,
+        "size": 16,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 3125
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 2,
+        "k": 2,
+        "size": 15,
+        "is_leaf_p": true,
+        "mode": "exhaustive_rn",
+        "evaluations": 3125
+      },
+      {
+        "regime": "C2_b=2_h>=1_exact",
+        "blocks": [
+          2,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 14,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 231
+      },
+      {
+        "regime": "C1_b=3_h=0_exact",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 20,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 343
+      },
+      {
+        "regime": "C1_b=3_h=0_exact",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 20,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 729
+      },
+      {
+        "regime": "C1_b=3_h=0_split",
+        "blocks": [
+          2,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 21,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 539
+      },
+      {
+        "regime": "C1_b=3_h=0_split",
+        "blocks": [
+          1,
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 21,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 539
+      },
+      {
+        "regime": "C1_b=3_h=0_split",
+        "blocks": [
+          1,
+          1,
+          2
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 21,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 539
+      },
+      {
+        "regime": "C1_b=3_h=0_split",
+        "blocks": [
+          2,
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 3,
+        "size": 23,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 847
+      },
+      {
+        "regime": "C1_b=4_h=0_exact",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 34,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 6561
+      },
+      {
+        "regime": "C1_b=4_h=0_exact",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 5,
+        "size": 34,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 14641
+      },
+      {
+        "regime": "C1_b=4_h=0_split",
+        "blocks": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 35,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "C1_b=4_h=0_split",
+        "blocks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 35,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "C1_b=4_h=0_split",
+        "blocks": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 35,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "C1_b=4_h=0_split",
+        "blocks": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "h": 0,
+        "k": 4,
+        "size": 35,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 9477
+      },
+      {
+        "regime": "C1_b=5_h=0_exact",
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 5,
+        "size": 52,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 161051
+      },
+      {
+        "regime": "C1_b=5_h=0_split",
+        "blocks": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 0,
+        "k": 5,
+        "size": 53,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 219615
+      },
+      {
+        "regime": "C1_b=3_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 21,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 1029
+      },
+      {
+        "regime": "C1_b=3_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 4,
+        "size": 21,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 2187
+      },
+      {
+        "regime": "C1_b=3_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "h": 2,
+        "k": 3,
+        "size": 22,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 2058
+      },
+      {
+        "regime": "C1_b=3_h>=1_exact",
+        "blocks": [
+          2,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 23,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 1617
+      },
+      {
+        "regime": "C1_b=3_h>=1_exact",
+        "blocks": [
+          1,
+          2,
+          1
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 23,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 1617
+      },
+      {
+        "regime": "C1_b=3_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          2
+        ],
+        "h": 1,
+        "k": 3,
+        "size": 23,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 1617
+      },
+      {
+        "regime": "C1_b=4_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 4,
+        "size": 35,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 19683
+      },
+      {
+        "regime": "C1_b=4_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 5,
+        "size": 35,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 43923
+      },
+      {
+        "regime": "C1_b=4_h>=1_exact",
+        "blocks": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 4,
+        "size": 37,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 28431
+      },
+      {
+        "regime": "C1_b=5_h>=1_exact",
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "h": 1,
+        "k": 5,
+        "size": 53,
+        "is_leaf_p": true,
+        "mode": "structured_states",
+        "evaluations": 483153
+      }
+    ]
+  },
+  "negative_result_n1_cross_buckets": {
+    "heuristic_refuted": true,
+    "all_buckets_size_1_achieved": true,
+    "c2_audits_count": 3,
+    "c1_audits_count": 18,
+    "total_audits": 21,
+    "c2_audits": [
+      {
+        "b": 2,
+        "h": 1,
+        "blocks": [
+          1,
+          1
+        ],
+        "size": 12,
+        "join_count": 5,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 2,
+        "buckets_of_size_1": 2,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 2,
+        "h": 2,
+        "blocks": [
+          1,
+          1
+        ],
+        "size": 13,
+        "join_count": 5,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 2,
+        "buckets_of_size_1": 2,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 2,
+        "h": 3,
+        "blocks": [
+          1,
+          1
+        ],
+        "size": 14,
+        "join_count": 5,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 2,
+        "buckets_of_size_1": 2,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      }
+    ],
+    "c1_audits": [
+      {
+        "b": 3,
+        "h": 0,
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "size": 20,
+        "join_count": 10,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 6,
+        "buckets_of_size_1": 6,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 3,
+        "h": 0,
+        "blocks": [
+          2,
+          1,
+          1
+        ],
+        "size": 21,
+        "join_count": 10,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 6,
+        "buckets_of_size_1": 6,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 3,
+        "h": 1,
+        "blocks": [
+          1,
+          1,
+          1
+        ],
+        "size": 21,
+        "join_count": 10,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 6,
+        "buckets_of_size_1": 6,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 4,
+        "h": 0,
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 34,
+        "join_count": 17,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 12,
+        "buckets_of_size_1": 12,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 4,
+        "h": 0,
+        "blocks": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "size": 35,
+        "join_count": 17,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 12,
+        "buckets_of_size_1": 12,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 4,
+        "h": 1,
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 35,
+        "join_count": 17,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 12,
+        "buckets_of_size_1": 12,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 5,
+        "h": 0,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 52,
+        "join_count": 26,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 20,
+        "buckets_of_size_1": 20,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 5,
+        "h": 0,
+        "blocks": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 53,
+        "join_count": 26,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 20,
+        "buckets_of_size_1": 20,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 5,
+        "h": 1,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 53,
+        "join_count": 26,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 20,
+        "buckets_of_size_1": 20,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 6,
+        "h": 0,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 74,
+        "join_count": 37,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 30,
+        "buckets_of_size_1": 30,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 6,
+        "h": 0,
+        "blocks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 75,
+        "join_count": 37,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 30,
+        "buckets_of_size_1": 30,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 6,
+        "h": 1,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 75,
+        "join_count": 37,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 30,
+        "buckets_of_size_1": 30,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 7,
+        "h": 0,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 100,
+        "join_count": 50,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 42,
+        "buckets_of_size_1": 42,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 7,
+        "h": 0,
+        "blocks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 101,
+        "join_count": 50,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 42,
+        "buckets_of_size_1": 42,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 7,
+        "h": 1,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 101,
+        "join_count": 50,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 42,
+        "buckets_of_size_1": 42,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 8,
+        "h": 0,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 130,
+        "join_count": 65,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 56,
+        "buckets_of_size_1": 56,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 8,
+        "h": 0,
+        "blocks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 131,
+        "join_count": 65,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 56,
+        "buckets_of_size_1": 56,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      },
+      {
+        "b": 8,
+        "h": 1,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "size": 131,
+        "join_count": 65,
+        "is_target_pruned": true,
+        "total_signed_cross_buckets": 56,
+        "buckets_of_size_1": 56,
+        "buckets_of_size_ge2": 0,
+        "multi_join_buckets": []
+      }
+    ]
+  },
+  "theorem_k_rank_constants_and_frontier": {
+    "b0_impossibility": {
+      "dag_cases": 60,
+      "scalar_evaluations": 120,
+      "all_neut_fixed": true,
+      "all_bot_safe": true
+    },
+    "k2_bot_top_elimination": {
+      "dags_checked": 60,
+      "mk_evaluations": 3500,
+      "all_semantic_exact": true,
+      "all_structural_const_free": true,
+      "all_is_leaf_p_preserved": true
+    },
+    "theorem_f_c3_const_e_exact": {
+      "cases_verified": 8,
+      "exhaustive_rn_evaluations": 1998,
+      "boundary_bot_checks": 8,
+      "all_e_only": true,
+      "all_boundary_bot_safe": true,
+      "cases": [
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "m": 2,
+          "k": 2,
+          "constant_free_leaf_p_exact": 13,
+          "const_e_leaf_p_exact": 11,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 25
+        },
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "m": 2,
+          "k": 3,
+          "constant_free_leaf_p_exact": 13,
+          "const_e_leaf_p_exact": 11,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 49
+        },
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "m": 2,
+          "k": 4,
+          "constant_free_leaf_p_exact": 13,
+          "const_e_leaf_p_exact": 11,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 81
+        },
+        {
+          "blocks": [
+            2,
+            1
+          ],
+          "m": 3,
+          "k": 2,
+          "constant_free_leaf_p_exact": 14,
+          "const_e_leaf_p_exact": 12,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 125
+        },
+        {
+          "blocks": [
+            2,
+            1
+          ],
+          "m": 3,
+          "k": 3,
+          "constant_free_leaf_p_exact": 14,
+          "const_e_leaf_p_exact": 12,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 343
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "m": 3,
+          "k": 2,
+          "constant_free_leaf_p_exact": 14,
+          "const_e_leaf_p_exact": 12,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 125
+        },
+        {
+          "blocks": [
+            2,
+            2
+          ],
+          "m": 4,
+          "k": 2,
+          "constant_free_leaf_p_exact": 16,
+          "const_e_leaf_p_exact": 14,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 625
+        },
+        {
+          "blocks": [
+            3,
+            1
+          ],
+          "m": 4,
+          "k": 2,
+          "constant_free_leaf_p_exact": 16,
+          "const_e_leaf_p_exact": 14,
+          "is_leaf_p": true,
+          "e_only": true,
+          "boundary_bot_safe": true,
+          "exhaustive_rn_evaluations": 625
+        }
+      ]
+    },
+    "theorem_g_rank_lifting": {
+      "finite_checks_passed": true,
+      "bad_words_checked": 1200,
+      "elementary_reductions_checked": 13488,
+      "max_nonbottom_reductions_observed": 1
+    },
+    "theorem_h_parallel_depth": {
+      "finite_checks_passed": true,
+      "cases_verified": 16,
+      "exhaustive_rn_evaluations": 12986,
+      "structured_state_evaluations": 210782,
+      "max_b1_overhead": 1,
+      "max_mixed_overhead": 2,
+      "max_even_overhead": 3,
+      "cases": [
+        {
+          "blocks": [
+            1
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 1,
+          "depth": 1,
+          "ceil_log2_s_plus_1": 1,
+          "additive_overhead": 0,
+          "mode": "exhaustive_rn",
+          "evaluations": 5
+        },
+        {
+          "blocks": [
+            3
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 3,
+          "depth": 3,
+          "ceil_log2_s_plus_1": 2,
+          "additive_overhead": 1,
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            1
+          ],
+          "h": 2,
+          "k": 2,
+          "size": 4,
+          "depth": 4,
+          "ceil_log2_s_plus_1": 3,
+          "additive_overhead": 1,
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            2
+          ],
+          "h": 1,
+          "k": 2,
+          "size": 5,
+          "depth": 4,
+          "ceil_log2_s_plus_1": 3,
+          "additive_overhead": 1,
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 9,
+          "depth": 5,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 1,
+          "mode": "exhaustive_rn",
+          "evaluations": 25
+        },
+        {
+          "blocks": [
+            2,
+            1
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 10,
+          "depth": 5,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 1,
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 2,
+          "size": 10,
+          "depth": 6,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 2,
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            2,
+            1
+          ],
+          "h": 1,
+          "k": 2,
+          "size": 11,
+          "depth": 6,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 2,
+          "mode": "exhaustive_rn",
+          "evaluations": 625
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 3,
+          "size": 18,
+          "depth": 8,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 3,
+          "mode": "exhaustive_rn",
+          "evaluations": 343
+        },
+        {
+          "blocks": [
+            2,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 3,
+          "size": 19,
+          "depth": 8,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 3,
+          "mode": "exhaustive_rn",
+          "evaluations": 2401
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 3,
+          "size": 20,
+          "depth": 7,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 2,
+          "mode": "exhaustive_rn",
+          "evaluations": 2401
+        },
+        {
+          "blocks": [
+            2,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 3,
+          "size": 21,
+          "depth": 7,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 2,
+          "mode": "structured_states",
+          "evaluations": 1617
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 4,
+          "size": 32,
+          "depth": 9,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 3,
+          "mode": "exhaustive_rn",
+          "evaluations": 6561
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 4,
+          "size": 34,
+          "depth": 7,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 1,
+          "mode": "structured_states",
+          "evaluations": 19683
+        },
+        {
+          "blocks": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 4,
+          "size": 35,
+          "depth": 7,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 1,
+          "mode": "structured_states",
+          "evaluations": 28431
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 5,
+          "size": 50,
+          "depth": 9,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 3,
+          "mode": "structured_states",
+          "evaluations": 161051
+        }
+      ]
+    },
+    "theorem_h_leaf_p_parallel_depth": {
+      "finite_checks_passed": true,
+      "c1_c2_all_singleton_buckets_verified": true,
+      "j1_b2_h0_buckets_2_2_verified": true,
+      "cases_verified": 16,
+      "asymptotic_cases_verified": 8,
+      "exhaustive_rn_evaluations": 12986,
+      "structured_state_evaluations": 210782,
+      "max_additive_overhead": 10,
+      "cases": [
+        {
+          "blocks": [
+            1
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 1,
+          "depth": 1,
+          "ceil_log2_s_plus_1": 1,
+          "additive_overhead": 0,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "b1_no_cross_buckets",
+          "buckets_of_size_1": null,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 5
+        },
+        {
+          "blocks": [
+            3
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 5,
+          "depth": 3,
+          "ceil_log2_s_plus_1": 3,
+          "additive_overhead": 0,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "b1_no_cross_buckets",
+          "buckets_of_size_1": null,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            1
+          ],
+          "h": 2,
+          "k": 2,
+          "size": 5,
+          "depth": 4,
+          "ceil_log2_s_plus_1": 3,
+          "additive_overhead": 1,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "b1_no_cross_buckets",
+          "buckets_of_size_1": null,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            2
+          ],
+          "h": 1,
+          "k": 2,
+          "size": 8,
+          "depth": 4,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 0,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "b1_no_cross_buckets",
+          "buckets_of_size_1": null,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 13,
+          "depth": 7,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 3,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "j1_b2_h0_pair_2_2",
+          "buckets_of_size_1": 0,
+          "multi_join_buckets": [
+            "(0,1,0)=2",
+            "(0,1,1)=2"
+          ],
+          "mode": "exhaustive_rn",
+          "evaluations": 25
+        },
+        {
+          "blocks": [
+            2,
+            1
+          ],
+          "h": 0,
+          "k": 2,
+          "size": 14,
+          "depth": 8,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 4,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "j1_b2_h0_pair_2_2",
+          "buckets_of_size_1": 0,
+          "multi_join_buckets": [
+            "(0,1,0)=2",
+            "(0,1,1)=2"
+          ],
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 2,
+          "size": 12,
+          "depth": 9,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 5,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 2,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 125
+        },
+        {
+          "blocks": [
+            2,
+            1
+          ],
+          "h": 1,
+          "k": 2,
+          "size": 14,
+          "depth": 9,
+          "ceil_log2_s_plus_1": 4,
+          "additive_overhead": 5,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 2,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 625
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 3,
+          "size": 20,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 7,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 6,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 343
+        },
+        {
+          "blocks": [
+            2,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 3,
+          "size": 21,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 7,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 6,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 2401
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 3,
+          "size": 21,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 7,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 6,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 2401
+        },
+        {
+          "blocks": [
+            2,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 3,
+          "size": 23,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 5,
+          "additive_overhead": 7,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 6,
+          "multi_join_buckets": [],
+          "mode": "structured_states",
+          "evaluations": 1617
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 4,
+          "size": 34,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 6,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 12,
+          "multi_join_buckets": [],
+          "mode": "exhaustive_rn",
+          "evaluations": 6561
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 4,
+          "size": 35,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 6,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 12,
+          "multi_join_buckets": [],
+          "mode": "structured_states",
+          "evaluations": 19683
+        },
+        {
+          "blocks": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "h": 1,
+          "k": 4,
+          "size": 37,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 6,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 12,
+          "multi_join_buckets": [],
+          "mode": "structured_states",
+          "evaluations": 28431
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "h": 0,
+          "k": 5,
+          "size": 52,
+          "depth": 12,
+          "ceil_log2_s_plus_1": 6,
+          "additive_overhead": 6,
+          "is_leaf_p": true,
+          "is_target_pruned": true,
+          "cross_bucket_regime": "c1_c2_all_singleton",
+          "buckets_of_size_1": 20,
+          "multi_join_buckets": [],
+          "mode": "structured_states",
+          "evaluations": 161051
+        }
+      ],
+      "asymptotic_cases": [
+        {
+          "b": 3,
+          "m": 502,
+          "h": 0,
+          "size": 1017,
+          "depth": 20,
+          "ceil_log2_s_plus_1": 10,
+          "additive_overhead": 10,
+          "buckets_of_size_1": 6
+        },
+        {
+          "b": 3,
+          "m": 502,
+          "h": 500,
+          "size": 1518,
+          "depth": 20,
+          "ceil_log2_s_plus_1": 11,
+          "additive_overhead": 9,
+          "buckets_of_size_1": 6
+        },
+        {
+          "b": 3,
+          "m": 502,
+          "h": 0,
+          "size": 1017,
+          "depth": 20,
+          "ceil_log2_s_plus_1": 10,
+          "additive_overhead": 10,
+          "buckets_of_size_1": 6
+        },
+        {
+          "b": 4,
+          "m": 400,
+          "h": 0,
+          "size": 825,
+          "depth": 19,
+          "ceil_log2_s_plus_1": 10,
+          "additive_overhead": 9,
+          "buckets_of_size_1": 12
+        },
+        {
+          "b": 31,
+          "m": 1030,
+          "h": 0,
+          "size": 3921,
+          "depth": 21,
+          "ceil_log2_s_plus_1": 12,
+          "additive_overhead": 9,
+          "buckets_of_size_1": 930
+        },
+        {
+          "b": 31,
+          "m": 1030,
+          "h": 1000,
+          "size": 4922,
+          "depth": 21,
+          "ceil_log2_s_plus_1": 13,
+          "additive_overhead": 8,
+          "buckets_of_size_1": 930
+        },
+        {
+          "b": 40,
+          "m": 40,
+          "h": 0,
+          "size": 3202,
+          "depth": 15,
+          "ceil_log2_s_plus_1": 12,
+          "additive_overhead": 3,
+          "buckets_of_size_1": 1560
+        },
+        {
+          "b": 40,
+          "m": 40,
+          "h": 500,
+          "size": 3702,
+          "depth": 18,
+          "ceil_log2_s_plus_1": 12,
+          "additive_overhead": 6,
+          "buckets_of_size_1": 1560
+        }
+      ]
+    },
+    "theorem_h_c_opt_ge_one": {
+      "finite_checks_passed": true,
+      "witness_signature": {
+        "blocks": [
+          1
+        ],
+        "h": 1,
+        "k": 1
+      },
+      "optimal_size": 3,
+      "ceil_log2_s_plus_1": 2,
+      "min_depth_achieved": 3,
+      "implied_c_opt_lower_bound": 1,
+      "distinct_depth1_functions": 16,
+      "depth_le2_size_le3_candidates_exhausted": 19584,
+      "depth3_witness_exhaustive_evals": 9
+    },
+    "formula_grid_r28_vs_wave_i": {
+      "b_range": [
+        1,
+        12
+      ],
+      "h_range": [
+        0,
+        10
+      ],
+      "multiplicity_offsets": [
+        0,
+        2
+      ],
+      "configs_verified": 264,
+      "max_unrestricted_gap": 0,
+      "max_leaf_p_gap_h0": 0,
+      "max_leaf_p_gap_h_ge1": 0
+    }
+  },
+  "executed_dag_benchmarks": [
+    {
+      "label": "b1_h0_c1",
+      "b": 1,
+      "h": 0,
+      "blocks": [
+        1
+      ],
+      "m": 1,
+      "n": 1,
+      "k": 1,
+      "r28_t6_lb": 1,
+      "r28_t6_ub_general": 1,
+      "r28_t6_ub_leaf_p": 1,
+      "wave_i_s_dag_exact": 1,
+      "wave_i_leaf_p_lb": 1,
+      "wave_i_leaf_p_ub": 1,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 1,
+      "wave_i_s_dag_parallel_depth": 1,
+      "wave_i_leaf_p_parallel_depth": 1,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 3
+    },
+    {
+      "label": "b1_h0_c3",
+      "b": 1,
+      "h": 0,
+      "blocks": [
+        3
+      ],
+      "m": 3,
+      "n": 3,
+      "k": 2,
+      "r28_t6_lb": 2,
+      "r28_t6_ub_general": 3,
+      "r28_t6_ub_leaf_p": 5,
+      "wave_i_s_dag_exact": 3,
+      "wave_i_leaf_p_lb": 5,
+      "wave_i_leaf_p_ub": 5,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 5,
+      "wave_i_s_dag_parallel_depth": 3,
+      "wave_i_leaf_p_parallel_depth": 3,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 125
+    },
+    {
+      "label": "b1_h1_c1",
+      "b": 1,
+      "h": 1,
+      "blocks": [
+        1
+      ],
+      "m": 1,
+      "n": 2,
+      "k": 2,
+      "r28_t6_lb": 1,
+      "r28_t6_ub_general": 3,
+      "r28_t6_ub_leaf_p": 4,
+      "wave_i_s_dag_exact": 3,
+      "wave_i_leaf_p_lb": 4,
+      "wave_i_leaf_p_ub": 4,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 4,
+      "wave_i_s_dag_parallel_depth": 3,
+      "wave_i_leaf_p_parallel_depth": 3,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 25
+    },
+    {
+      "label": "b1_h2_c1",
+      "b": 1,
+      "h": 2,
+      "blocks": [
+        1
+      ],
+      "m": 1,
+      "n": 3,
+      "k": 2,
+      "r28_t6_lb": 2,
+      "r28_t6_ub_general": 4,
+      "r28_t6_ub_leaf_p": 5,
+      "wave_i_s_dag_exact": 4,
+      "wave_i_leaf_p_lb": 5,
+      "wave_i_leaf_p_ub": 5,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 5,
+      "wave_i_s_dag_parallel_depth": 4,
+      "wave_i_leaf_p_parallel_depth": 4,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 125
+    },
+    {
+      "label": "b1_h1_c2",
+      "b": 1,
+      "h": 1,
+      "blocks": [
+        2
+      ],
+      "m": 2,
+      "n": 3,
+      "k": 2,
+      "r28_t6_lb": 2,
+      "r28_t6_ub_general": 6,
+      "r28_t6_ub_leaf_p": 8,
+      "wave_i_s_dag_exact": 5,
+      "wave_i_leaf_p_lb": 8,
+      "wave_i_leaf_p_ub": 8,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 8,
+      "wave_i_s_dag_parallel_depth": 4,
+      "wave_i_leaf_p_parallel_depth": 4,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 125
+    },
+    {
+      "label": "b1_h2_c3",
+      "b": 1,
+      "h": 2,
+      "blocks": [
+        3
+      ],
+      "m": 3,
+      "n": 5,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 8,
+      "r28_t6_ub_leaf_p": 11,
+      "wave_i_s_dag_exact": 7,
+      "wave_i_leaf_p_lb": 11,
+      "wave_i_leaf_p_ub": 11,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 11,
+      "wave_i_s_dag_parallel_depth": 5,
+      "wave_i_leaf_p_parallel_depth": 5,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 3125
+    },
+    {
+      "label": "b2_h0_1_1",
+      "b": 2,
+      "h": 0,
+      "blocks": [
+        1,
+        1
+      ],
+      "m": 2,
+      "n": 2,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 13,
+      "r28_t6_ub_leaf_p": 15,
+      "wave_i_s_dag_exact": 9,
+      "wave_i_leaf_p_lb": 13,
+      "wave_i_leaf_p_ub": 13,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 11,
+      "wave_i_s_dag_parallel_depth": 5,
+      "wave_i_leaf_p_parallel_depth": 7,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 25
+    },
+    {
+      "label": "b2_h0_2_1",
+      "b": 2,
+      "h": 0,
+      "blocks": [
+        2,
+        1
+      ],
+      "m": 3,
+      "n": 3,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 14,
+      "r28_t6_ub_leaf_p": 17,
+      "wave_i_s_dag_exact": 10,
+      "wave_i_leaf_p_lb": 14,
+      "wave_i_leaf_p_ub": 14,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 12,
+      "wave_i_s_dag_parallel_depth": 5,
+      "wave_i_leaf_p_parallel_depth": 8,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 125
+    },
+    {
+      "label": "b2_h0_2_2",
+      "b": 2,
+      "h": 0,
+      "blocks": [
+        2,
+        2
+      ],
+      "m": 4,
+      "n": 4,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 15,
+      "r28_t6_ub_leaf_p": 19,
+      "wave_i_s_dag_exact": 11,
+      "wave_i_leaf_p_lb": 16,
+      "wave_i_leaf_p_ub": 16,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 14,
+      "wave_i_s_dag_parallel_depth": 5,
+      "wave_i_leaf_p_parallel_depth": 8,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 625
+    },
+    {
+      "label": "b2_h1_1_1",
+      "b": 2,
+      "h": 1,
+      "blocks": [
+        1,
+        1
+      ],
+      "m": 2,
+      "n": 3,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 14,
+      "r28_t6_ub_leaf_p": 16,
+      "wave_i_s_dag_exact": 10,
+      "wave_i_leaf_p_lb": 12,
+      "wave_i_leaf_p_ub": 12,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 12,
+      "wave_i_s_dag_parallel_depth": 6,
+      "wave_i_leaf_p_parallel_depth": 9,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 125
+    },
+    {
+      "label": "b2_h2_1_1",
+      "b": 2,
+      "h": 2,
+      "blocks": [
+        1,
+        1
+      ],
+      "m": 2,
+      "n": 4,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 15,
+      "r28_t6_ub_leaf_p": 17,
+      "wave_i_s_dag_exact": 11,
+      "wave_i_leaf_p_lb": 13,
+      "wave_i_leaf_p_ub": 13,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 13,
+      "wave_i_s_dag_parallel_depth": 7,
+      "wave_i_leaf_p_parallel_depth": 9,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 625
+    },
+    {
+      "label": "b2_h1_2_1",
+      "b": 2,
+      "h": 1,
+      "blocks": [
+        2,
+        1
+      ],
+      "m": 3,
+      "n": 4,
+      "k": 2,
+      "r28_t6_lb": 4,
+      "r28_t6_ub_general": 15,
+      "r28_t6_ub_leaf_p": 18,
+      "wave_i_s_dag_exact": 11,
+      "wave_i_leaf_p_lb": 14,
+      "wave_i_leaf_p_ub": 14,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 14,
+      "wave_i_s_dag_parallel_depth": 6,
+      "wave_i_leaf_p_parallel_depth": 9,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 625
+    },
+    {
+      "label": "b3_h0_1_1_1",
+      "b": 3,
+      "h": 0,
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "m": 3,
+      "n": 3,
+      "k": 3,
+      "r28_t6_lb": 9,
+      "r28_t6_ub_general": 29,
+      "r28_t6_ub_leaf_p": 35,
+      "wave_i_s_dag_exact": 18,
+      "wave_i_leaf_p_lb": 20,
+      "wave_i_leaf_p_ub": 20,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 20,
+      "wave_i_s_dag_parallel_depth": 8,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 343
+    },
+    {
+      "label": "b3_h0_2_1_1",
+      "b": 3,
+      "h": 0,
+      "blocks": [
+        2,
+        1,
+        1
+      ],
+      "m": 4,
+      "n": 4,
+      "k": 3,
+      "r28_t6_lb": 9,
+      "r28_t6_ub_general": 30,
+      "r28_t6_ub_leaf_p": 37,
+      "wave_i_s_dag_exact": 19,
+      "wave_i_leaf_p_lb": 21,
+      "wave_i_leaf_p_ub": 21,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 21,
+      "wave_i_s_dag_parallel_depth": 8,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 2401
+    },
+    {
+      "label": "b3_h1_1_1_1",
+      "b": 3,
+      "h": 1,
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "m": 3,
+      "n": 4,
+      "k": 3,
+      "r28_t6_lb": 9,
+      "r28_t6_ub_general": 30,
+      "r28_t6_ub_leaf_p": 36,
+      "wave_i_s_dag_exact": 20,
+      "wave_i_leaf_p_lb": 21,
+      "wave_i_leaf_p_ub": 21,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 21,
+      "wave_i_s_dag_parallel_depth": 7,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 2401
+    },
+    {
+      "label": "b3_h1_2_1_1",
+      "b": 3,
+      "h": 1,
+      "blocks": [
+        2,
+        1,
+        1
+      ],
+      "m": 4,
+      "n": 5,
+      "k": 3,
+      "r28_t6_lb": 9,
+      "r28_t6_ub_general": 31,
+      "r28_t6_ub_leaf_p": 38,
+      "wave_i_s_dag_exact": 21,
+      "wave_i_leaf_p_lb": 23,
+      "wave_i_leaf_p_ub": 23,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 23,
+      "wave_i_s_dag_parallel_depth": 7,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "structured_states",
+      "executed_dag_evaluations_per_variant": 1617
+    },
+    {
+      "label": "b4_h0_1_1_1_1",
+      "b": 4,
+      "h": 0,
+      "blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 4,
+      "n": 4,
+      "k": 4,
+      "r28_t6_lb": 16,
+      "r28_t6_ub_general": 51,
+      "r28_t6_ub_leaf_p": 63,
+      "wave_i_s_dag_exact": 32,
+      "wave_i_leaf_p_lb": 34,
+      "wave_i_leaf_p_ub": 34,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 34,
+      "wave_i_s_dag_parallel_depth": 9,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "exhaustive_rn",
+      "executed_dag_evaluations_per_variant": 6561
+    },
+    {
+      "label": "b4_h1_1_1_1_1",
+      "b": 4,
+      "h": 1,
+      "blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 4,
+      "n": 5,
+      "k": 4,
+      "r28_t6_lb": 16,
+      "r28_t6_ub_general": 52,
+      "r28_t6_ub_leaf_p": 64,
+      "wave_i_s_dag_exact": 34,
+      "wave_i_leaf_p_lb": 35,
+      "wave_i_leaf_p_ub": 35,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 35,
+      "wave_i_s_dag_parallel_depth": 7,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "structured_states",
+      "executed_dag_evaluations_per_variant": 19683
+    },
+    {
+      "label": "b4_h1_2_1_1_1",
+      "b": 4,
+      "h": 1,
+      "blocks": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "m": 5,
+      "n": 6,
+      "k": 4,
+      "r28_t6_lb": 16,
+      "r28_t6_ub_general": 53,
+      "r28_t6_ub_leaf_p": 66,
+      "wave_i_s_dag_exact": 35,
+      "wave_i_leaf_p_lb": 37,
+      "wave_i_leaf_p_ub": 37,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 37,
+      "wave_i_s_dag_parallel_depth": 7,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "structured_states",
+      "executed_dag_evaluations_per_variant": 28431
+    },
+    {
+      "label": "b5_h0_1_1_1_1_1",
+      "b": 5,
+      "h": 0,
+      "blocks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 5,
+      "n": 5,
+      "k": 5,
+      "r28_t6_lb": 25,
+      "r28_t6_ub_general": 79,
+      "r28_t6_ub_leaf_p": 99,
+      "wave_i_s_dag_exact": 50,
+      "wave_i_leaf_p_lb": 52,
+      "wave_i_leaf_p_ub": 52,
+      "wave_i_leaf_p_exact": true,
+      "wave_i_leaf_p_gap": 0,
+      "wave_i_leaf_p_const_e_exact": 52,
+      "wave_i_s_dag_parallel_depth": 9,
+      "wave_i_leaf_p_parallel_depth": 12,
+      "variants_evaluated": [
+        "theorem_i_unrestricted",
+        "theorem_j_leaf_p",
+        "theorem_f_leaf_p_const_e",
+        "theorem_h_parallel_unrestricted",
+        "theorem_h_parallel_leaf_p"
+      ],
+      "all_five_variants_target_pruned": true,
+      "eval_mode": "structured_states",
+      "executed_dag_evaluations_per_variant": 161051
+    }
+  ]
+}

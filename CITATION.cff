@@ -1,0 +1,202 @@
+cff-version: 1.2.0
+type: software
+title: "Exact Straight-Line Circuit Complexity of Guards on Odd Flat Carriers"
+message: "If you use this software, Lean 4 formalization, or JSON verification data (Apache-2.0, LICENSE) or the companion manuscript and documentation (CC BY 4.0, LICENSE-text), please cite Companion Release 29 as below."
+authors:
+  - family-names: Yang
+    given-names: Won Chul
+    orcid: "https://orcid.org/0009-0004-6447-2688"
+    email: wcy0969@gmail.com
+    affiliation: Independent Researcher
+version: "1.0.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/ycmath/odd-flat-circuit-complexity"
+license: Apache-2.0
+abstract: >-
+  Companion Release 29 (v1.0.0) of the Dual-Rail Carrier Program, continuing
+  Companion Release 28 (ycmath/odd-flat-guard-complexity v1.0.0,
+  10.5281/zenodo.25371940, concept 10.5281/zenodo.25371939; Theorem 6.2(ii)
+  and Open Problem 7.1) to close exact straight-line binary-gate DAG
+  complexity with zero open size windows across all four circuit models over
+  the odd flat carrier algebras (M_k, meet, join, P) for every ambient rank
+  k >= b >= 1 and every cell g in Cell(k, n) with b occupied blocks of sizes
+  c_0, ..., c_{b-1} >= 1 (m = sum c_i, h >= 0 neutral coordinates, n = m + h).
+  An exact guard maps carrier-atom words x in R_k^n to top for x in g, e
+  whenever x has disjoint support from g (x_j = e for every non-neutral
+  coordinate j not in B(g), including e^n and e.g. (e, a_0) at b = c_0 = h = 1),
+  and bot on all remaining carrier-atom words (constant-free DAGs automatically
+  satisfy G(bot^n) = bot and G(e^n) = e; b = 0 admits no exact guard;
+  leaf-only-P permits signed input wires directly as output; constant-e
+  witnesses retain boundary safety G(bot^n) = bot). Establishes: (1) complete exact
+  unrestricted complexity S_DAG(k, g) = S_DAG^{bot,top,e}(k, g) across all
+  signatures (n; n + 1; n + 2; n + 7; 2b^2 + n - b; 2b^2 + n - b + 1; Thms.
+  3.1 & 5.1); (2) complete exact constant-free leaf-only-P complexity
+  S_DAG^{leaf-P}(k, g) across all seven regimes (2n - 1; n + 2; n + c_0 + 3;
+  2m + 8 + [m = 2] at b = 2, h = 0; 2m + h + 7 at b = 2, h >= 1;
+  2b^2 + 2(m - b) + 2 - [m > b] at b >= 3, h = 0; 2b^2 + 2(m - b) + h + 2 at
+  b >= 3, h >= 1; Thm. 4.1, Thms. 4.7-4.9, Constructions C1 & C2) plus
+  maximal single-join cross-bucket realization (Prop. 4.15: b(b - 1)/b(b - 1)
+  buckets of size 1); (3) complete exact constant-e leaf-only-P classification
+  S_DAG^{leaf-P,e}(k, g) (Thm. 5.3, boundary-safe Construction C3), equal to
+  S_DAG^{leaf-P} everywhere except b = 2, h = 0 where it saves exactly 2 gates
+  (2m + 6 + [m = 2], 11 vs. 13 at m = 2); (4) automatic ambient-rank lifting
+  for target-pruned b >= 2 guards with J <= (b + 1)^2 - 2 (Thm. 5.4, Cor. 5.5:
+  target-pruning is automatic for every size-optimal exact guard, directly
+  lifting all size-optimal leaf-P circuits in C1/C2 regimes b >= 3 or
+  b = 2, h >= 1, with b = 2, h = 0 also satisfying J = 7 <= 7 and full rank
+  independence across k >= b >= 1 via exact formulas); and (5) simultaneous
+  optimal size and logarithmic depth in both models:
+  ceil(log_2(S + 1)) <= D_opt(k, g) <= ceil(log_2(S + 1)) + 8 (+3 at b = 1,
+  +5 at b = 2 or h >= 1) with C_opt >= 1 at b = c_0 = h = 1 (Thm. 6.3), and
+  ceil(log_2(S^{leaf-P} + 1)) <= D_opt^{leaf-P}(k, g) <= ceil(log_2(S^{leaf-P} + 1)) + 14
+  retaining all b(b - 1) singleton cross buckets in C1/C2 regimes b >= 3 or
+  b = 2, h >= 1 and (2, 2) at b = 2, h = 0 (Cons. 6.4, Thm. 6.5).
+  Accompanied by a 44-page manuscript, a standalone 11-submodule core-only
+  Lean 4 (v4.35.0, zero mathlib, 38,178 lines, 0 compiler warnings)
+  formalization auditing 6,447 total package declarations (4,942 theorems),
+  1,466 non-internal declarations (678 theorems), and 887 curated public
+  declarations (481 theorems) with 73 mapped theorems and 36 supporting
+  invariants strictly within [propext, Quot.sound] (zero Classical.choice,
+  zero set_option, 6/6 negative-control mutants), and deterministic
+  pure-stdlib Python verification (schema 2.0). Dual-licensed: code, Lean
+  proofs, tests, and JSON data under Apache-2.0 (LICENSE); companion manuscript
+  and prose under CC BY 4.0 (LICENSE-text).
+keywords:
+  - "dual-rail carrier"
+  - "odd flat carriers"
+  - "clone theory"
+  - "circuit complexity"
+  - "straight-line DAG"
+  - "exact guards"
+  - "leaf-only involution"
+  - "parallel circuit depth"
+  - "hyperoctahedral group"
+  - "Lean 4"
+references:
+  - type: software
+    title: "Raw-Leaf Formula Complexity of Exact Guards on Odd Flat Carriers"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.0"
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25371940
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25371939
+        description: "Zenodo Concept DOI (all versions of Release 28)"
+    repository-code: "https://github.com/ycmath/odd-flat-guard-complexity"
+    notes: "Dual-Rail Carrier Program, Companion Release 28 (continued by Companion Release 29)"
+  - type: software
+    title: "Exact Clone Counting on Odd Flat Carriers and the Covering One-Hot Law"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.1"
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25265560
+    repository-code: "https://github.com/ycmath/odd-flat-clone-counting"
+    notes: "Dual-Rail Carrier Program, Companion Release 24"
+  - type: software
+    title: "Direct All-Strata Normal Form, Exact Counting, and the Odd Flat Carrier Assembly Theorem"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.0"
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25179277
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25179276
+        description: "Zenodo Concept DOI (all versions of Release 20)"
+    repository-code: "https://github.com/ycmath/odd-carrier-all-strata-assembly"
+  - type: software
+    title: "The One-Hot Law and the Assembly Dichotomy on Odd Flat Carriers"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.22069704
+    repository-code: "https://github.com/ycmath/onehot-assembly-dichotomy"
+    notes: "Dual-Rail Carrier Program, Companion Release 14 (Zenodo concept DOI)"
+  - type: software
+    title: "Clone Counting on Flat Carriers: Corrections and the Per-Signature Theory"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21887403
+    repository-code: "https://github.com/ycmath/flat-clone-counting-corrected"
+    notes: "Dual-Rail Carrier Program, Companion Release 13 (Zenodo concept DOI)"
+  - type: software
+    title: "Exact Selector Counting on the Odd Flat Carrier: Refutation of the Linear Routing Law and the Count 103,275"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21868044
+    repository-code: "https://github.com/ycmath/odd-flat-selector-count"
+    notes: "Dual-Rail Carrier Program, Companion Release 7 (Zenodo concept DOI)"
+  - type: software
+    title: "The Resolved-Face Crown of the Dual-Rail Carrier: Self-Dual Completeness, the Exact Count, and One-Constant Completion"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21866741
+    repository-code: "https://github.com/ycmath/dual-rail-crown"
+    notes: "Dual-Rail Carrier Program, Companion Release 6 (Zenodo concept DOI)"
+  - type: software
+    title: "Finite-Energy Epistemic Logic with Conservative Pointed Extension and Negation Geometry"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21800031
+    repository-code: "https://github.com/ycmath/finite-energy-epistemic-logic"
+    notes: "Dual-Rail Carrier Program, Companion Release 3, Paper I (Zenodo concept DOI)"
+  - type: article
+    title: "Polynomial Interpolation and the Chinese Remainder Theorem for Algebraic Systems"
+    authors:
+      - family-names: Baker
+        given-names: Kirby A.
+      - family-names: Pixley
+        given-names: Alden F.
+    journal: "Mathematische Zeitschrift"
+    volume: 143
+    issue: 2
+    start: 165
+    end: 174
+    year: 1975
+    doi: 10.1007/BF01187059
+  - type: book
+    title: "The Two-Valued Iterative Systems of Mathematical Logic"
+    authors:
+      - family-names: Post
+        given-names: Emil L.
+    publisher:
+      name: "Princeton University Press"
+    year: 1941
+    doi: 10.1515/9781400882366
+  - type: article
+    title: "Complete Sets for Finite Algebras"
+    authors:
+      - family-names: Rosenberg
+        given-names: Ivo G.
+    journal: "Mathematische Nachrichten"
+    volume: 44
+    start: 253
+    end: 258
+    year: 1970
+    doi: 10.1002/mana.19700440120

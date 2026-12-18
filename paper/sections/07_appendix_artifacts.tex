@@ -1,0 +1,125 @@
+\section{Artifact Map and Verification Summary}\label{app:artifacts}
+
+This appendix maps the mathematical statements of Sections~\ref{sec:prelim}--\ref{sec:open} to the accompanying Companion Release~29 repository (\texttt{ycmath/odd-flat-circuit-complexity}, version \texttt{1.0.0}, continuing Companion Release~28 \texttt{v1.0.0}~\cite{Yang2026R28}, Version DOI \texttt{10.5281/zenodo.25371940}, Concept DOI \texttt{10.5281/zenodo.25371939}). All software, Lean~4 sources, tests, and JSON certificates are released under Apache-2.0 (\texttt{LICENSE}), and this manuscript and expository text are released under CC~BY~4.0 (\texttt{LICENSE-text}).
+
+\subsection{Lean~4 Formalization Map}\label{app:lean}
+
+Every principal theorem, lemma, construction, negative result, and supporting invariant in Sections~\ref{sec:prelim}--\ref{sec:depth} is formalized in core-only Lean~4 (toolchain \texttt{leanprover/\allowbreak lean4:\allowbreak v4.35.0}, commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}) under \texttt{lean/}, with zero \texttt{mathlib} dependency (an empty package list in \texttt{lake-manifest.json}) and library root \texttt{OddFlatCircuitComplexity} importing $11$ submodules ($12$ \texttt{.lean} files, $38{,}178$ lines total). Companion Release~29 adapts the Companion Release~28 carrier, cell, and straight-line DAG definitions~\cite{Yang2026R28} across \texttt{Carrier}, \texttt{Cells}, and \texttt{DagCore} (including formerly private compilation helpers made public) and develops the complete DAG target-pruning, unrestricted and $\leafP$ exact size, constant-augmentation, ambient-rank lifting, and parallel-depth formalization across the remaining eight submodules (exporting Lemma~\ref{lem:H-kraft}(i) for target-pruned and size-optimal exact guards, while the illustrative counterexample in Remark~\ref{rem:j2-split} is verified computationally in Section~\ref{app:python}). All $14$ \texttt{lake build} jobs succeed with $0$ errors, $0$ compiler warnings, $0$ \texttt{sorry} or \texttt{admit} warnings, and $0$ \texttt{set\_\allowbreak option} directives across all $12$ source files. Table~\ref{tab:lean-map} lists all $73$ entries of \texttt{theorem\_\allowbreak map} and all $36$ entries of \texttt{supporting\_\allowbreak invariants} (disjoint sets totaling $109$ declarations under namespace \texttt{OddFlatCircuitComplexity}) recorded in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json}.
+
+The standalone audit script \texttt{lean/\allowbreak check\_\allowbreak axioms.py} (schema version \texttt{2.0}, invoking its Lean inspector over standard input, enforcing per-entry originating module and declaration kind across all $109$ mapped declarations, and storing the reference build host \texttt{x86\_64-w64-windows-gnu} separately as \texttt{lean\_\allowbreak platform} for portable version and commit checks) inspects every constant originating from the $11$ submodules and root across three nested populations.
+\begin{itemize}
+\item $6{,}447$ total package declarations ($4{,}942$ theorems), covering all private and compiler-generated helpers, with axiom profiles $1{,}538$ in \texttt{[]}, $576$ in \texttt{[propext]}, $2$ in \texttt{[Quot.sound]}, and $4{,}331$ in \texttt{[propext, Quot.sound]}.
+\item $1{,}466$ non-internal declarations ($678$ theorems), restricting to non-private, non-internal names, with axiom profiles $710$ in \texttt{[]}, $191$ in \texttt{[propext]}, $2$ in \texttt{[Quot.sound]}, and $563$ in \texttt{[propext, Quot.sound]}.
+\item $887$ curated public declarations ($481$ theorems), a presentation subset excluding compiler-generated \texttt{eq\_}, \texttt{match\_}, \texttt{proof\_}, \texttt{\_cstage}, and \texttt{\_rarg} helpers, with axiom profiles $376$ in \texttt{[]}, $139$ in \texttt{[propext]}, $1$ in \texttt{[Quot.sound]}, and $371$ in \texttt{[propext, Quot.sound]} (and $83$, $116$, $1$, $281$ across the $481$ curated public theorems alone).
+\end{itemize}
+Across all $6{,}447$ total package declarations, the audit records $0$ forbidden axioms under the constructive ceiling $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero occurrences of \texttt{sorryAx}, \texttt{Classical.choice}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler}), verifies that all $73$ mapped entries have kernel kind \texttt{theorem} (\texttt{all\_\allowbreak mapped\_\allowbreak are\_\allowbreak theorems: true}) and match their recorded originating submodules (\texttt{l05\_\allowbreak module\_\allowbreak kind\_\allowbreak verified: true}), verifies $0$ source-level \texttt{set\_\allowbreak option} directives (\texttt{source\_\allowbreak set\_\allowbreak option\_\allowbreak count: 0}), and records $0$ \texttt{unsafe}, $0$ \texttt{opaque}, $0$ custom \texttt{axiom}, $0$ \texttt{extern}, $0$ \texttt{implemented\_\allowbreak by}, and $0$ logically reachable \texttt{partial} declarations across all $5{,}643$ package declarations reachable from the curated and mapped roots (traversing both types and theorem proof bodies via \texttt{getUsedConstantsAsSet}, with $38$ non-reachable compiler-generated partial helpers and $0$ source-level \texttt{partial} declarations). The full audit summary resides in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json} ($14{,}228$ bytes) and the complete transcript in \texttt{lean/\allowbreak AXIOMS\_\allowbreak REPORT.txt} ($47{,}648$ bytes, $647$ lines). Table~\ref{tab:lean-modules} gives the per-module breakdown across all three populations. Six negative-control mutants (testing a lowered $b = 2$ unrestricted size $n + 6$ against $n + 7$, a lowered $b \ge 3$, $h = 0$ unrestricted size $2b^2 + n - b - 1$ against $2b^2 + n - b$, a constant-free $\leafP$ size $12$ against $13$ at $b = 2$, $h = 0$, $m = 2$, a constant-$e$ improvement below the exact unrestricted minimum, a constant-$e$ $\leafP$ size $10$ against $11$ at $b = 2$, $h = 0$, $m = 2$, and depth at most $2$ for a size-$3$ exact guard at $b = c_0 = h = 1$) were each rejected during Lean elaboration in isolated temporary copies outside the repository.
+
+{\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}p{87mm}@{}}
+\caption{Correspondence between manuscript results and kernel-checked Lean~4 declarations under namespace \texttt{OddFlatCircuitComplexity} (Lean~4 \texttt{v4.35.0}, covering all $73$ entries of \texttt{theorem\_map} and all $36$ entries of \texttt{supporting\_invariants} in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json}).}\label{tab:lean-map} \\
+\toprule
+Manuscript result & Submodule & Lean~4 declarations \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize\emph{Table~\ref{tab:lean-map} (continued)}} \\
+\toprule
+Manuscript result & Submodule & Lean~4 declarations \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\footnotesize\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Def.~\ref{def:carrier} & \texttt{Carrier} & \texttt{Mk} \\
+Def.~\ref{def:cells} & \texttt{Cells} & \texttt{Cell} \\
+Defs.~\ref{def:dag}--\ref{def:exact-guard} & \texttt{DagCore} & \texttt{Dag}, \texttt{Dag.IsLeafP}, \texttt{IsExactGuardDag}, \texttt{IsExactGuardDagPin}, \texttt{compileDag} \\
+Lem.~\ref{lem:standing} ($b = 0$) & \texttt{DagCore} & \texttt{no\_\allowbreak exact\_\allowbreak dag\_\allowbreak all\_\allowbreak neut} \\
+Lems.~\ref{lem:I1}--\ref{lem:I2} & \texttt{TargetPruning} & \texttt{dIntDag}, \texttt{eBDag}, \texttt{crossDag}, \texttt{aClsDag}, \texttt{aBDag}, \texttt{lemma\_\allowbreak I1\_\allowbreak target\_\allowbreak pruning}, \texttt{lemma\_\allowbreak I1\_\allowbreak target\_\allowbreak pruning\_\allowbreak strict\_\allowbreak of\_\allowbreak not\_\allowbreak pruned}, \texttt{lemma\_\allowbreak I2\_\allowbreak top\_\allowbreak gate\_\allowbreak accounting}, \texttt{lemma\_\allowbreak I2\_\allowbreak excess\_\allowbreak zero\_\allowbreak iff} \\
+Lem.~\ref{lem:I5} & \texttt{TargetPruning} & \texttt{lemma\_\allowbreak I5\_\allowbreak cross\_\allowbreak bucket\_\allowbreak ge\_\allowbreak one}, \texttt{lemma\_\allowbreak I5\_\allowbreak cross\_\allowbreak joins\_\allowbreak ge} \\
+Lems.~\ref{lem:I3}--\ref{lem:I4} & \texttt{Unrestricted\allowbreak Lower} & \texttt{blockComponentCount}, \texttt{neutralSignedUF}, \texttt{neutralTreeComponentCount}, \texttt{lemma\_\allowbreak I3\_\allowbreak block\_\allowbreak contrib}, \texttt{lemma\_\allowbreak I4\_\allowbreak neutral\_\allowbreak contrib} \\
+Lem.~\ref{lem:I6}, Thm.~\ref{thm:I} (LB) & \texttt{Unrestricted\allowbreak Lower} & \texttt{exactUnrestrictedDagSize}, \texttt{lemma\_\allowbreak I6\_\allowbreak last\_\allowbreak join\_\allowbreak h0}, \texttt{lemma\_\allowbreak I6\_\allowbreak first\_\allowbreak internal\_\allowbreak join\_\allowbreak b2\_\allowbreak h0}, \texttt{lemma\_\allowbreak I6\_\allowbreak b2\_\allowbreak h0\_\allowbreak lower}, \texttt{lemma\_\allowbreak I6\_\allowbreak b1\_\allowbreak lower}, \texttt{theorem\_\allowbreak I\_\allowbreak lower\_\allowbreak pin}, \texttt{theorem\_\allowbreak I\_\allowbreak lower} \\
+Cons.~\ref{con:I-b1}--\ref{con:I-even}, Thm.~\ref{thm:I} & \texttt{Unrestricted\allowbreak Upper} & \texttt{theorem\_\allowbreak I\_\allowbreak upper\_\allowbreak b1}, \texttt{theorem\_\allowbreak I\_\allowbreak upper\_\allowbreak mixed}, \texttt{theorem\_\allowbreak I\_\allowbreak upper\_\allowbreak even\_\allowbreak b\_\allowbreak ge3}, \texttt{theorem\_\allowbreak I\_\allowbreak exact\_\allowbreak unrestricted} \\
+Lems.~\ref{lem:J1}, \ref{lem:J2} & \texttt{LeafPLower} & \texttt{exactLeafPB1Size}, \texttt{eBSignDag}, \texttt{lemma\_\allowbreak J1\_\allowbreak block\_\allowbreak contrib\_\allowbreak leafP}, \texttt{lemma\_\allowbreak J2\_\allowbreak eBSign\_\allowbreak pos}, \texttt{lemma\_\allowbreak J2\_\allowbreak b1\_\allowbreak neutral\_\allowbreak leafP}, \texttt{theorem\_\allowbreak J\_\allowbreak b1\_\allowbreak lower\_\allowbreak pin} \\
+Lem.~\ref{lem:J3}, Thm.~\ref{thm:J} (LB) & \texttt{LeafPLower} & \texttt{exactLeafPB2H0Size}, \texttt{crossOrientDag}, \texttt{lemma\_\allowbreak J3\_\allowbreak four\_\allowbreak oriented\_\allowbreak cross}, \texttt{lemma\_\allowbreak J3\_\allowbreak b2\_\allowbreak h0\_\allowbreak lower}, \texttt{theorem\_\allowbreak J\_\allowbreak b2\_\allowbreak h\_\allowbreak ge1\_\allowbreak lower}, \texttt{theorem\_\allowbreak J\_\allowbreak b\_\allowbreak ge3\_\allowbreak h0\_\allowbreak lower}, \texttt{theorem\_\allowbreak J\_\allowbreak b\_\allowbreak ge3\_\allowbreak h\_\allowbreak ge1\_\allowbreak lower} \\
+Cons.~\ref{con:J-b1}--\ref{con:J1} (and earlier upper) & \texttt{LeafPUpper} & \texttt{theorem\_\allowbreak J\_\allowbreak upper\_\allowbreak b1}, \texttt{theorem\_\allowbreak J\_\allowbreak upper\_\allowbreak b2\_\allowbreak h0}, \texttt{theorem\_\allowbreak J\_\allowbreak upper\_\allowbreak b2\_\allowbreak h\_\allowbreak ge1\_\allowbreak and\_\allowbreak N1}, \texttt{theorem\_\allowbreak J\_\allowbreak upper\_\allowbreak b\_\allowbreak ge3\_\allowbreak and\_\allowbreak N1} \\
+Thm.~\ref{thm:J} (earlier base bounds) & \texttt{LeafPUpper} & \texttt{theorem\_\allowbreak J\_\allowbreak b1\_\allowbreak exact}, \texttt{theorem\_\allowbreak J\_\allowbreak b2\_\allowbreak h0\_\allowbreak exact}, \texttt{theorem\_\allowbreak J\_\allowbreak b2\_\allowbreak h\_\allowbreak ge1\_\allowbreak bounds}, \texttt{theorem\_\allowbreak J\_\allowbreak b\_\allowbreak ge3\_\allowbreak h0\_\allowbreak bounds}, \texttt{theorem\_\allowbreak J\_\allowbreak b\_\allowbreak ge3\_\allowbreak h\_\allowbreak ge1\_\allowbreak bounds} \\
+Thm.~\ref{thm:G} (base rank) & \texttt{Constants\allowbreak AndRank} & \texttt{theorem\_\allowbreak K1\_\allowbreak ambient\_\allowbreak rank\_\allowbreak monotonicity}, \texttt{theorem\_\allowbreak K1\_\allowbreak unrestricted\_\allowbreak rank\_\allowbreak indep}, \texttt{theorem\_\allowbreak K1\_\allowbreak leafP\_\allowbreak rank\_\allowbreak indep\_\allowbreak b1}, \texttt{theorem\_\allowbreak K1\_\allowbreak leafP\_\allowbreak rank\_\allowbreak indep\_\allowbreak b2\_\allowbreak h0} \\
+Thm.~\ref{thm:K}(i) & \texttt{Constants\allowbreak AndRank} & \texttt{DagConst}, \texttt{IsExactGuardDagConst}, \texttt{elimBotTop\_\allowbreak of\_\allowbreak nonconst}, \texttt{theorem\_\allowbreak K2\_\allowbreak const\_\allowbreak bot\_\allowbreak top\_\allowbreak elim}, \texttt{theorem\_\allowbreak K2\_\allowbreak threshold\_\allowbreak iff} \\
+Thm.~\ref{thm:K}(ii) (and earlier $12 < 13$ sep.) & \texttt{Constants\allowbreak AndRank} & \texttt{DagExt}, \texttt{DagExt.EOnly}, \texttt{IsExactGuardDagExt}, \texttt{buildK3SepDag}, \texttt{elimBotTopDagExt}, \texttt{theorem\_\allowbreak K3\_\allowbreak const\_\allowbreak e\_\allowbreak invariance\_\allowbreak unrestricted}, \texttt{theorem\_\allowbreak K3\_\allowbreak const\_\allowbreak e\_\allowbreak invariance\_\allowbreak leafP\_\allowbreak b1}, \texttt{theorem\_\allowbreak K3\_\allowbreak leafP\_\allowbreak const\_\allowbreak e\_\allowbreak b2\_\allowbreak h0\_\allowbreak separation} \\
+Lems.~\ref{lem:A}--\ref{lem:B} & \texttt{LeafPExact} & \texttt{lemma\_\allowbreak A\_\allowbreak joint\_\allowbreak signed\_\allowbreak block\_\allowbreak connectivity}, \texttt{lemma\_\allowbreak B\_\allowbreak isolated\_\allowbreak last\_\allowbreak join}, \texttt{lemma\_\allowbreak B\_\allowbreak isolated\_\allowbreak penultimate\_\allowbreak join} \\
+Thms.~\ref{thm:C}--\ref{thm:E} & \texttt{LeafPExact} & \texttt{theorem\_\allowbreak C\_\allowbreak leafP\_\allowbreak mixed\_\allowbreak lower\_\allowbreak pin}, \texttt{theorem\_\allowbreak C\_\allowbreak leafP\_\allowbreak mixed\_\allowbreak lower}, \texttt{theorem\_\allowbreak D\_\allowbreak leafP\_\allowbreak even\_\allowbreak b\_\allowbreak ge3\_\allowbreak lower\_\allowbreak pin}, \texttt{theorem\_\allowbreak D\_\allowbreak leafP\_\allowbreak even\_\allowbreak b\_\allowbreak ge3\_\allowbreak lower}, \texttt{theorem\_\allowbreak E\_\allowbreak leafP\_\allowbreak b2\_\allowbreak mixed\_\allowbreak lower\_\allowbreak pin}, \texttt{theorem\_\allowbreak E\_\allowbreak leafP\_\allowbreak b2\_\allowbreak mixed\_\allowbreak lower} \\
+Cons.~\ref{con:C2}--\ref{con:C1}, Thm.~\ref{thm:J}, Prop.~\ref{prop:N1} & \texttt{LeafPExact} & \texttt{exactLeafPDagSize}, \texttt{buildC1Gates}, \texttt{buildC2Gates}, \texttt{theorem\_\allowbreak C1\_\allowbreak leafP\_\allowbreak b\_\allowbreak ge3\_\allowbreak exact\_\allowbreak upper}, \texttt{theorem\_\allowbreak C2\_\allowbreak leafP\_\allowbreak b2\_\allowbreak mixed\_\allowbreak upper}, \texttt{theorem\_\allowbreak J\_\allowbreak complete\_\allowbreak exact\_\allowbreak leafP} \\
+Con.~\ref{con:C3}, Thm.~\ref{thm:F} & \texttt{RankAnd\allowbreak Depth} & \texttt{exactLeafPEConstSize}, \texttt{buildC3Dag}, \texttt{theorem\_\allowbreak C3\_\allowbreak leafP\_\allowbreak const\_\allowbreak e\_\allowbreak upper}, \texttt{theorem\_\allowbreak F\_\allowbreak leafP\_\allowbreak const\_\allowbreak e\_\allowbreak exact} \\
+Thm.~\ref{thm:G}, Cor.~\ref{cor:G-univ} & \texttt{RankAnd\allowbreak Depth} & \texttt{theorem\_\allowbreak G\_\allowbreak rank\_\allowbreak lift\_\allowbreak of\_\allowbreak join\_\allowbreak count}, \texttt{theorem\_\allowbreak G\_\allowbreak optimal\_\allowbreak leafP\_\allowbreak rank\_\allowbreak universal}, \texttt{theorem\_\allowbreak G\_\allowbreak leafP\_\allowbreak rank\_\allowbreak indep\_\allowbreak all}, \texttt{isTargetPruned\_\allowbreak of\_\allowbreak optimal\_\allowbreak unrestricted}, \texttt{isTargetPruned\_\allowbreak of\_\allowbreak optimal\_\allowbreak leafP} \\
+Lem.~\ref{lem:H-kraft} (pruned/opt.\ LB, Kraft), Con.~\ref{con:H-par}, Thm.~\ref{thm:H} & \texttt{RankAnd\allowbreak Depth} & \texttt{dagDepth}, \texttt{ceilLog2}, \texttt{pushMeetWKraft}, \texttt{buildParallelMixedGates}, \texttt{theorem\_\allowbreak H\_\allowbreak optimal\_\allowbreak depth\_\allowbreak lower\_\allowbreak unrestricted}, \texttt{theorem\_\allowbreak H\_\allowbreak optimal\_\allowbreak depth\_\allowbreak lower\_\allowbreak leafP}, \texttt{theorem\_\allowbreak H\_\allowbreak unrestricted\_\allowbreak c\_\allowbreak opt\_\allowbreak ge\_\allowbreak one}, \texttt{theorem\_\allowbreak H\_\allowbreak optimal\_\allowbreak size\_\allowbreak log\_\allowbreak depth} \\
+Con.~\ref{con:H-leafp}, Thm.~\ref{thm:H-leafp} & \texttt{RankAnd\allowbreak Depth} & \texttt{buildParallelLeafPC1Gates}, \texttt{theorem\_\allowbreak H\_\allowbreak leafP\_\allowbreak b\_\allowbreak ge3}, \texttt{theorem\_\allowbreak H\_\allowbreak leafP\_\allowbreak optimal\_\allowbreak size\_\allowbreak log\_\allowbreak depth} \\
+\end{longtable}
+}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-module declaration counts across all three populations audited by \texttt{lean/\allowbreak check\_\allowbreak axioms.py} and recorded in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json} (measured directly from the compiled Lean~4 environment, zero forbidden axioms).}\label{tab:lean-modules}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Submodule & Total decls & Non-internal & Curated public & Curated theorems \\
+\midrule
+\texttt{Carrier} & $398$ & $265$ & $170$ & $121$ \\
+\texttt{Cells} & $272$ & $144$ & $101$ & $56$ \\
+\texttt{DagCore} & $249$ & $167$ & $124$ & $55$ \\
+\texttt{TargetPruning} & $248$ & $89$ & $52$ & $22$ \\
+\texttt{UnrestrictedLower} & $389$ & $154$ & $78$ & $45$ \\
+\texttt{UnrestrictedUpper} & $231$ & $36$ & $17$ & $10$ \\
+\texttt{LeafPLower} & $199$ & $64$ & $24$ & $16$ \\
+\texttt{LeafPUpper} & $657$ & $52$ & $17$ & $15$ \\
+\texttt{ConstantsAndRank} & $471$ & $207$ & $146$ & $49$ \\
+\texttt{LeafPExact} & $1{,}517$ & $157$ & $77$ & $57$ \\
+\texttt{RankAndDepth} & $1{,}816$ & $131$ & $81$ & $35$ \\
+\midrule
+Total & $6{,}447$ & $1{,}466$ & $887$ & $481$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Finite Computational Checks}\label{app:python}
+
+Independent finite checks run via the pure-stdlib script \texttt{src/\allowbreak verify\_\allowbreak circuit\_\allowbreak complexity.py}, producing the deterministic certificate \texttt{data/\allowbreak circuit\_\allowbreak complexity\_\allowbreak verification.json} (schema version \texttt{2.0}, status \texttt{PASS}, $72{,}035$ bytes), alongside the release gate \texttt{src/\allowbreak verify\_\allowbreak release29\_\allowbreak gate.py} and test suite under \texttt{tests/}. Table~\ref{tab:py-checks} records the exact executed counts from \texttt{data/\allowbreak circuit\_\allowbreak complexity\_\allowbreak verification.json}, distinguishing exhaustive $R_k^n$ evaluations ($59{,}470$ total) from structured-state evaluations ($2{,}479{,}322$ total) and explicit boundary checks ($140$ evaluations at $\bot^n$). All $20$ formula-derived signatures in Table~\ref{tab:benchmarks} correspond one-to-one with the $20$ executed benchmark entries in \texttt{executed\_\allowbreak dag\_\allowbreak benchmarks}, executing all $5$ circuit variants (unrestricted Theorem~\ref{thm:I}, constant-free $\leafP$ Theorem~\ref{thm:J}, constant-$e$ $\leafP$ Theorem~\ref{thm:F}, parallel unrestricted Theorem~\ref{thm:H}, and parallel $\leafP$ Theorem~\ref{thm:H-leafp}) with target-pruning verified on all $100$ benchmark DAGs, $228{,}166$ evaluations per variant ($1{,}140{,}830$ benchmark evaluations total), and zero discrepancies.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact executed counts recorded in \texttt{data/\allowbreak circuit\_\allowbreak complexity\_\allowbreak verification.json} (schema \texttt{2.0}, measured from deterministic exhaustive and structured verification runs of \texttt{src/\allowbreak verify\_\allowbreak circuit\_\allowbreak complexity.py}, zero failures).}\label{tab:py-checks}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{46mm}>{\raggedright\arraybackslash}p{45mm}>{\raggedright\arraybackslash}p{48mm}@{}}
+\toprule
+Check & Executed count & Outcome \\
+\midrule
+Theorem~\ref{thm:I} unrestricted DAGs ($b \in \{1, \dots, 5\}$, $h \in \{0, \dots, 3\}$, $k \in \{b, b+1\}$ plus $(b = 1, c_0 = 2, h = 1, k = 3)$) & $23$ exhaustive cases ($12{,}193$ $R_k^n$ evals), $24$ structured cases ($1{,}028{,}627$ state evals), $47$ $\bot^n$ checks & $0$ failures, exact gate counts match Theorem~\ref{thm:I} \\
+Theorem~\ref{thm:J} $\leafP$ DAGs (Constructions~\ref{con:J-b1}--\ref{con:C1}, same parameter range plus Remark~\ref{rem:j2-split}) & $24$ exhaustive cases ($19{,}298$ $R_k^n$ evals), $28$ structured cases ($1{,}029{,}131$ state evals), $52$ $\bot^n$ checks, $18$ split-CE checks & $0$ failures, $\leafP$ verified on all circuits, split counterexample verified on all $18$ choices \\
+Proposition~\ref{prop:N1} target-pruned cross-bucket audits & $21$ audits ($3$ for C2 at $b = 2$, $h = 1, 2, 3$ and $18$ for C1 across $b = 3, \dots, 8$) & All $b(b - 1)$ signed cross buckets have exact surviving size $1$ \\
+Lemma~\ref{lem:standing} ($b = 0$ impossibility) & $60$ DAG cases ($120$ scalar evals at $e^n$ and $\bot^n$) & $D(e^n) = e$ and $D(\bot^n) = \bot$ on all cases \\
+Theorem~\ref{thm:K}(i) ($\{\bot, \top\}$ elimination) & $60$ DAGs ($3{,}500$ $M_k^n$ evals) & $0$ discrepancies, structural constant removal and $\leafP$ preservation verified \\
+Theorem~\ref{thm:F} (Construction~\ref{con:C3} $e$-only $\leafP$ at $b = 2, h = 0$, $m \in \{2, 3, 4\}$, $k \in \{2, 3, 4\}$) & $8$ exhaustive cases ($1{,}998$ $R_k^m$ evals) plus $8$ $\bot^m$ checks & $0$ failures, $e$-only and boundary-safe, exact sizes $11, 12, 14$ \\
+Theorem~\ref{thm:G} rank-lifting reductions & $1{,}200$ bad words, $13{,}488$ elementary orbit reductions & At most $1$ bad-to-nonbottom reduction per word ($0$ violations) \\
+Theorem~\ref{thm:H} unrestricted parallel optimal-size depth (Construction~\ref{con:H-par} and rebalanced cyclic) & $16$ cases ($12$ exhaustive with $12{,}986$ $R_k^n$ evals, $4$ structured with $210{,}782$ state evals, $16$ $\bot^n$ checks) & $0$ failures, exact Theorem~\ref{thm:I} size, max overhead $1$ ($b = 1$), $2$ (mixed), and $3$ (even) \\
+Theorem~\ref{thm:H} $C_{\mathrm{opt}} \ge 1$ lower bound ($b = c_0 = h = 1$, $k = 1$) & $16$ depth-$1$ functions, $19{,}584$ size-$\le 3$ depth-$\le 2$ candidates exhausted, $9$ witness evals & $0$ size-$3$ depth-$\le 2$ guards, size-$3$ depth-$3$ witness verified \\
+Theorem~\ref{thm:H-leafp} parallel optimal-size $\leafP$ depth (Construction~\ref{con:H-leafp} and balanced $b \le 2$) & $16$ cases ($12{,}986$ exhaustive, $210{,}782$ structured, $16$ $\bot^n$ checks) plus $8$ skewed asymptotic cases & $0$ failures, exact Theorem~\ref{thm:J} size, max overhead $10 \le 14$, target-pruned, $b(b - 1)$ singleton cross buckets on C1/C2 ($b \ge 3$ or $b = 2, h \ge 1$) and $(2, 2)$ at $b = 2, h = 0$ \\
+Formula-grid check (Prop.~\ref{prop:r28} vs.\ Thms.~\ref{thm:I}, \ref{thm:J}, \ref{thm:F}, $1 \le b \le 12$, $0 \le h \le 10$) & $264$ grid configurations & Max gaps $0$ (unrestricted), $0$ ($\leafP$, $h = 0$), and $0$ ($\leafP$, $h \ge 1$) \\
+Executed DAG benchmarks (all $20$ rows of Table~\ref{tab:benchmarks}, all $5$ variants) & $20$ signatures, $5$ variants, $228{,}166$ evals per variant ($1{,}140{,}830$ total) & $0$ failures, all $100$ benchmark DAGs target-pruned, exact match to Table~\ref{tab:benchmarks} and depth bounds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Build Contract and Tool-Use Disclosure}\label{app:build}
+
+The manuscript compiles deterministically via \texttt{paper/\allowbreak build\_\allowbreak paper.py} inside isolated temporary directories strictly outside the repository root, fixing \texttt{SOURCE\_DATE\_EPOCH=1797552000}, \texttt{FORCE\_SOURCE\_DATE=1}, and \texttt{TZ=UTC}, omitting PDF timestamps and trailer identifiers, embedding all fonts with zero Type~3 bitmaps, and checking byte-for-byte SHA-256 identity across two independent builds before atomic publication of \texttt{paper/\allowbreak odd\_\allowbreak flat\_\allowbreak circuit\_\allowbreak complexity\_\allowbreak v1\_0.pdf}. To prevent circular digest references, the compiled PDF digest is pinned in \texttt{README.md} and the release gate during final release staging. Positional consistency of printed numerical tables, continuation headers, key theorem displays, and hypotheses is checked by \texttt{paper/\allowbreak verify\_\allowbreak paper\_\allowbreak numbers.py} (including a bundled in-memory \texttt{-{-}mutation-test} suite verifying that the pinned tables, continuation headers, theorem displays, and hypotheses reject the recorded regression mutations).
+
+\emph{Tool-use disclosure.} Automated proof-checking, software-engineering, and editorial assistance tools were used during preparation of the accompanying formalization, verification scripts, and manuscript typesetting. The author reviewed, verified, and accepts full responsibility for all mathematical statements, proofs, code, and prose.

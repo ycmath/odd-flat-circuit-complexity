@@ -1,0 +1,38 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Lean 4 and compiled artifacts
+.lake/
+lean/.lake/
+build/
+target/
+*.olean
+*.ilean
+*.trace
+*.exe
+*.pdb
+*.obj
+*.dll
+*.so
+*.dylib
+
+# TeX temporary build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.tmp
+*.part
+
+# OS metadata
+.DS_Store
+Thumbs.db
